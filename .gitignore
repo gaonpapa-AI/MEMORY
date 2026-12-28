@@ -40,3 +40,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 나만의 DART
+/data/원본/
+/data/*.log
+__pycache__/
+*.tmp
