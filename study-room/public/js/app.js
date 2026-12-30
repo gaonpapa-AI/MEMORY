@@ -80,7 +80,7 @@ function goalRow(name, g) {
 }
 
 function home() {
-  const s = subj(); if (!s) return frame(h('p.empty', null, '학습 자료를 찾지 못했어요. PC에서 공부방을 켜고 다시 열어 주세요.'));
+  const s = subj(); if (!s) return frame(h('p.empty', null, '학습 자료를 찾지 못했어요. 인터넷과 공부방 PC를 확인하고 다시 열어 주세요.'));
   const t = core.today(store.events, store.settings, day()), names = STAR_NAMES(s), n = core.streak(store.events, day());
   const due = core.reviewLists(store.events, day(), id => allItems().has(id)).due.length;
   const units = s.units, cur = units.find(u => u.id === state.unit[s.id]) || null, items = cur ? cur.items : units.flatMap(u => u.items);

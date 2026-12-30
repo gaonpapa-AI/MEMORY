@@ -4,17 +4,17 @@ import { store, saveSettings, sync, post, local, uid, importEvents, pendingCount
 import { sha256 } from './sha256.js';
 
 const hash = (pin, salt) => sha256(`${salt}:${pin}`);
-const LOCK_MS = 30000;
+const LOCK_MS = 30000, WEB = !!self.STUDY_WEB;
 
 /** 숫자판으로 네 자리 받기 */
-function askPin(root, title, note, onDone, onBack) {
+function askPin(root, title, note, onDone, onBack, extra) {
   let v = '';
   const dots = h('div.pins', { 'aria-label': '입력한 자리 수' }), msg = h('p.muted', { role: 'status' }, note);
   const draw = () => dots.replaceChildren(...[0, 1, 2, 3].map(i => h('i', { class: i < v.length ? 'on' : '' })));
   const press = k => { if (k === '지움') v = v.slice(0, -1); else if (v.length < 4) v += k; draw(); if (v.length === 4) { const p = v; v = ''; setTimeout(() => { draw(); onDone(p, t => { msg.textContent = t; msg.className = 'warn'; }); }, 120); } };
   draw();
   root.replaceChildren(h('div.pinwrap', null, h('section.card.pin', null, icon('lock', 'navy'), h('h1', null, title), msg, dots,
-    h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => h('button', { type: 'button', onclick: () => press(k) }, k)), h('button.word', { type: 'button', onclick: onBack }, '돌아가기'), h('button', { type: 'button', onclick: () => press('0') }, '0'), h('button.word', { type: 'button', onclick: () => press('지움') }, '지움')))));
+    h('div.pad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9'].map(k => h('button', { type: 'button', onclick: () => press(k) }, k)), h('button.word', { type: 'button', onclick: onBack }, '돌아가기'), h('button', { type: 'button', onclick: () => press('0') }, '0'), h('button.word', { type: 'button', onclick: () => press('지움') }, '지움')), extra)));
 }
 
 function newPin(root, title, then, back) {
@@ -22,6 +22,15 @@ function newPin(root, title, then, back) {
     if (first !== second) { warn('두 번이 서로 달라요. 처음부터 다시 정할게요.'); return setTimeout(() => newPin(root, title, then, back), 1200); }
     const salt = uid(); saveSettings({ pin: { salt, hash: hash(first, salt) } }); then();
   }, back), back);
+}
+
+/** 웹 버전에는 PC 창이 없어서, 어른만 풀 만한 곱셈으로 비밀번호를 새로 정한다 */
+function forgot(root, then, back) {
+  const a = 34 + Math.floor(Math.random() * 60), b = 36 + Math.floor(Math.random() * 60);
+  askPin(root, `${a} × ${b} = ?`, '어른인지 확인할게요. 답 네 자리를 눌러 주세요', (p, warn) => {
+    if (+p === a * b) return newPin(root, '새 비밀번호 만들기', then, back);
+    warn('답이 달라요. 새 문제를 낼게요.'); setTimeout(() => forgot(root, then, back), 1200);
+  }, back);
 }
 
 export function openParent(root, subjects, back) {
@@ -32,8 +41,8 @@ export function openParent(root, subjects, back) {
     if (Date.now() < g.until) return warn(`${Math.ceil((g.until - Date.now()) / 1000)}초 뒤에 다시 해 주세요`);
     if (hash(p, store.settings.pin.salt) === store.settings.pin.hash) { local.set('tries', { n: 0, until: 0 }); return enter(); }
     const n = g.n + 1; local.set('tries', n >= 5 ? { n: 0, until: Date.now() + LOCK_MS } : { n, until: 0 });
-    warn(n >= 5 ? '다섯 번 달라서 30초 동안 쉬어 갈게요' : '비밀번호가 달라요. 잊었다면 PC의 공부방 창에서 지울 수 있어요.');
-  }, back);
+    warn(n >= 5 ? '다섯 번 달라서 30초 동안 쉬어 갈게요' : '비밀번호가 달라요.' + (WEB ? '' : ' 잊었다면 PC의 공부방 창에서 지울 수 있어요.'));
+  }, back, WEB && btn('line', 'key', '비밀번호를 잊었어요', () => forgot(root, enter, back)));
 }
 
 const md = d => `${+d.slice(5, 7)}/${+d.slice(8)}`;
@@ -46,7 +55,9 @@ function chart(s, goal) {
     s.perDay.map((p, i) => h('button.col', { type: 'button', 'aria-label': `${md(p.day)} ${mins(p.ms)}, 문제 ${p.solved}개`, onclick: show(p), onpointerenter: show(p), onfocus: show(p) }, h('i', { style: `height:${p.ms / 60000 / max * 100}%` }), h('span', null, n <= 10 || (n - 1 - i) % 5 === 0 ? md(p.day) : '')))), note);
 }
 
-const save = (name, type, text) => { const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+const save = (name, type, text) => {
+  if (WEB) { if (self.studyDownloads) self.studyDownloads.save({ filename: name, data: new Blob([text], { type }) }).catch(() => {}); else dialog('저장할 수 없어요', '이 화면에서는 파일을 저장할 수 없어요. 링크를 만든 계정으로 로그인해 열어 주세요.', [['확인', 1, 'navy']]); return; }
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
 
 function dashboard(root, subjects, back) {
   let range = 7, week = 0;
@@ -91,12 +102,12 @@ function dashboard(root, subjects, back) {
     const cell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
     const R = { correct: '정답', wrong: '오답', known: '알아요', unsure: '헷갈려요', spoken: '따라 말함', practice: '다시 연습' };
     const csv = () => save(`공부방-기록-${core.dayOf()}.csv`, 'text/csv', '\uFEFF' + [['날짜', '과목', '문제', '정답', '결과', '걸린 시간(초)'], ...store.events.filter(core.isActivity).sort((a, b) => a.t - b.t).map(e => { const i = items.get(e.item); return [e.day, subjects.find(s => s.id === e.subject)?.name || e.subject, i?.question || e.item, i?.answer, R[e.result] || e.result, Math.round(e.ms / 1000)]; })].map(r => r.map(cell).join(',')).join('\r\n'));
-    settings.replaceChildren(h('h2', null, '설정'), step('하루 학습 시간 목표', 'goalMinutes', 5, 60, 5, '분'), step('하루 카드 목표', 'wordGoal', 5, 30, 5, '장'),
-      h('div.setrow', null, h('span', null, '마이크로 발음 듣기', h('small', null, '켜면 아이 목소리가 기기 회사(구글·애플)의 음성 인식으로 보내질 수 있어요. 앱은 목소리를 저장하지 않아요.')), h('button.switch', { type: 'button', role: 'switch', 'aria-checked': String(store.settings.mic), 'aria-label': '마이크로 발음 듣기', onclick: () => { saveSettings({ mic: !store.settings.mic }); drawSettings(); } }, h('i'))),
-      h('h3', null, '내보내기와 백업'), h('div.row.wrap', null, btn('line', 'print', '백업 파일 만들기', backup), btn('line', 'print', '표(엑셀)로 저장', csv), btn('line', 'retry', '백업 불러오기', () => file.click()), btn('line', 'key', '비밀번호 바꾸기', () => newPin(root, '새 비밀번호 만들기', () => dashboard(root, subjects, back), () => dashboard(root, subjects, back))), file), linked);
+    settings.replaceChildren(...[h('h2', null, '설정'), step('하루 학습 시간 목표', 'goalMinutes', 5, 60, 5, '분'), step('하루 카드 목표', 'wordGoal', 5, 30, 5, '장'),
+      !WEB && h('div.setrow', null, h('span', null, '마이크로 발음 듣기', h('small', null, '켜면 아이 목소리가 기기 회사(구글·애플)의 음성 인식으로 보내질 수 있어요. 앱은 목소리를 저장하지 않아요.')), h('button.switch', { type: 'button', role: 'switch', 'aria-checked': String(store.settings.mic), 'aria-label': '마이크로 발음 듣기', onclick: () => { saveSettings({ mic: !store.settings.mic }); drawSettings(); } }, h('i'))),
+      h('h3', null, '내보내기와 백업'), h('div.row.wrap', null, btn('line', 'print', '백업 파일 만들기', backup), btn('line', 'print', '표(엑셀)로 저장', csv), btn('line', 'retry', '백업 불러오기', () => file.click()), btn('line', 'key', '비밀번호 바꾸기', () => newPin(root, '새 비밀번호 만들기', () => dashboard(root, subjects, back), () => dashboard(root, subjects, back))), file), linked].filter(Boolean));
     drawLinked();
   };
-  const drawLinked = () => { linked.textContent = pendingCount() ? `이 기기에 저장됨 · PC로 보낼 기록 ${pendingCount()}개 (공부방 PC와 연결되면 저절로 보내요)` : store.lastSync ? 'PC와 이 기기에 모두 저장됐어요' : '이 기기에 저장됨'; };
+  const drawLinked = () => { if (WEB) { linked.textContent = pendingCount() ? '이 기기에 저장됨 · 인터넷에 연결되면 내 계정에도 저절로 저장돼요' : '이 기기와 내 계정에 모두 저장됐어요'; return; } linked.textContent = pendingCount() ? `이 기기에 저장됨 · PC로 보낼 기록 ${pendingCount()}개 (공부방 PC와 연결되면 저절로 보내요)` : store.lastSync ? 'PC와 이 기기에 모두 저장됐어요' : '이 기기에 저장됨'; };
 
   const seg = h('div.seg', { role: 'group', 'aria-label': '기간' }), drawSeg = () => seg.replaceChildren(...[7, 30].map(n => h('button', { type: 'button', 'aria-pressed': String(range === n), onclick: () => { range = n; drawSeg(); drawStats(); } }, `최근 ${n}일`)));
   drawSeg(); drawStats(); drawSettings(); drawBrief();

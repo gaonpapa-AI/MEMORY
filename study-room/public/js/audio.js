@@ -11,12 +11,17 @@ export function voiceFor(lang) {
   const list = exact.length ? exact : same;
   return list.find(v => v.localService && /samantha|google|natural/i.test(v.name)) || list.find(v => v.localService) || list[0] || null;
 }
-export const canSpeak = lang => !!synth && !!voiceFor(lang);
+// 기기에 목소리가 없으면 웹 버전이 제공하는 목소리(studyTts)를 쓴다
+export const canSpeak = lang => (!!synth && !!voiceFor(lang)) || !!self.studyTts;
 /** 음성 목록은 조금 늦게 오는 기기가 많아서 잠깐 기다린다. */
 export const voicesReady = async () => { for (let i = 0; i < 15 && synth && !voices.length; i++) { await new Promise(r => setTimeout(r, 100)); load(); } };
 
 export function speak(text, lang, { slow = false, onend } = {}) {
-  if (!synth) return onend?.();
+  if (!synth || !voiceFor(lang)) {
+    if (!self.studyTts) return onend?.();
+    self.studyTts.speak(text, { rate: slow ? 0.7 : 1, language: lang.slice(0, 2) }).catch(() => {}).finally(() => onend?.());
+    return;
+  }
   synth.cancel(); clearTimeout(timer);
   const u = new SpeechSynthesisUtterance(text);
   u.lang = lang; u.rate = slow ? 0.55 : 0.9;
@@ -26,10 +31,10 @@ export function speak(text, lang, { slow = false, onend } = {}) {
   timer = setTimeout(end, 9000);
   setTimeout(() => synth.speak(u), 40); // cancel 직후 바로 말하면 소리가 안 나는 기기가 있다
 }
-export const stopSpeak = () => synth?.cancel();
+export const stopSpeak = () => { synth?.cancel(); try { self.studyTts?.stop(); } catch { /* 말하는 중이 아님 */ } };
 
 const Rec = window.SpeechRecognition || window.webkitSpeechRecognition;
-export const canListen = () => !!Rec && window.isSecureContext && navigator.onLine;
+export const canListen = () => !self.STUDY_WEB && !!Rec && window.isSecureContext && navigator.onLine;
 export function listen(lang) {
   return new Promise((ok, no) => {
     const r = new Rec(); let got = null;

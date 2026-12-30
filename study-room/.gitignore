@@ -4,3 +4,4 @@ data/records/
 data/cache/
 runtime/
 node_modules/
+dist-web/
