@@ -2,6 +2,7 @@ import { h, icon, btn, levelPicker } from './dom.js';
 import * as core from './core.js';
 import { store, openStore, record, sync, local, saveSettings } from './store.js';
 import { voicesReady } from './audio.js';
+import { rich } from './math.js';
 import { runSession, openTip } from './session.js';
 import { openParent } from './parent.js';
 
@@ -10,8 +11,8 @@ const state = { subjects: [], subject: local.get('subject', 'english'), unit: {}
 const day = () => core.dayOf();
 const subj = () => state.subjects.find(s => s.id === state.subject && s.ready) || state.subjects.find(s => s.ready);
 const allItems = () => new Map(state.subjects.flatMap(s => s.units.flatMap(u => u.items)).map(i => [i.id, i]));
-const FITS = { cards: i => i.type === 'word', quiz: i => i.type === 'word' || i.type === 'choice', build: i => i.type === 'sentence', speak: i => i.type !== 'choice' };
-const COUNT = { cards: 10, quiz: core.QUIZ_GOAL, build: 6, speak: 6 };
+const FITS = { cards: i => i.type === 'word', quiz: i => i.type === 'word' || i.type === 'choice', build: i => i.type === 'sentence', speak: i => i.type === 'word' || i.type === 'sentence', lesson: i => i.type === 'lesson', write: i => !!i.input && i.type === 'choice' };
+const COUNT = { cards: 10, quiz: core.QUIZ_GOAL, build: 6, speak: 6, lesson: 3, write: 6 };
 
 function frame(...content) {
   const s = subj();
@@ -36,18 +37,19 @@ const reviewStep = item => { const m = state.subjects.find(s => s.id === item.su
 
 /** 오늘 학습: 복습 → 카드 → 퀴즈 → 문장 → 말하기 */
 function todaySteps(s) {
-  const map = allItems(), items = core.unitsOf(s, store.settings).flatMap(u => u.items), t = core.today(store.events, store.settings, day());
+  const map = allItems(), items = core.unitsOf(s, store.settings).flatMap(u => u.items), t = core.today(store.events, store.settings, day(), s);
   const steps = core.reviewLists(store.events, day(), id => map.get(id)?.subject === s.id).due.slice(0, 5).map(x => reviewStep(map.get(x.item)));
   const mode = id => s.modes.find(m => m.id === id);
-  const left = Math.max(0, store.settings.wordGoal - t.cards);
-  const cards = mode('cards') ? modeSteps(s, mode('cards'), items, left || 5) : [];
+  const left = Math.max(0, core.cardGoal(store.settings, s) - t.goals.cards.now), study = mode('cards') || mode('lesson');
+  const cards = study ? modeSteps(s, study, items, left || (study.id === 'cards' ? 5 : 1)) : [];
   steps.push(...cards);
   if (mode('quiz')) {
     const seen = new Set(cards.map(c => c.item.id)), extra = store.events.filter(e => e.day === day() && e.mode === 'cards').map(e => map.get(e.item)).filter(i => i?.subject === s.id);
-    const pool = [...new Map([...cards.map(c => c.item), ...extra].map(i => [i.id, i])).values()], n = core.QUIZ_GOAL;
+    const pool = [...new Map([...cards.map(c => c.item), ...extra].filter(FITS.quiz).map(i => [i.id, i])).values()], hand = mode('write') ? 3 : 0, n = core.QUIZ_GOAL - hand;
     const pick = [...core.shuffle(pool).slice(0, n)];
     for (const i of core.pickItems(items.filter(FITS.quiz), store.events, n * 3)) if (pick.length < n && !seen.has(i.id) && !pick.includes(i)) pick.push(i);
     steps.push(...pick.map((item, k) => ({ engine: 'quiz', mode: 'quiz', item, label: mode('quiz').name, listen: mode('quiz').listen, ask: k % 2 ? 'word' : 'answer' })));
+    if (hand) steps.push(...modeSteps(s, mode('write'), items.filter(i => !pick.includes(i)), hand));
   }
   if (mode('build')) steps.push(...modeSteps(s, mode('build'), items, 4));
   if (mode('speak')) steps.push(...modeSteps(s, mode('speak'), items.filter(i => i.type === 'sentence'), 3));
@@ -59,7 +61,7 @@ function start(title, steps) {
   state.inSession = true;
   const before = core.badges(store.events).filter(b => b.done).map(b => b.id);
   runSession({ root: app, title, steps, subjects: state.subjects, onEnd: async ({ done }) => {
-    const fresh = core.newStars(store.events, store.settings, day());
+    const fresh = core.newStars(store.events, store.settings, day(), subj());
     for (const k of fresh) await record({ id: `star-${day()}-${k}`, subject: 'all', item: k, mode: 'star', result: 'star' });
     state.inSession = false; sync();
     if (done.length) reward(done, fresh, core.badges(store.events).filter(b => b.done && !before.includes(b.id))); else go(state.view);
@@ -67,7 +69,7 @@ function start(title, steps) {
 }
 
 const starsOf = d => new Set(store.events.filter(e => e.result === 'star' && e.day === d).map(e => e.item));
-const STAR_NAMES = s => [['cards', `${s?.itemName || '카드'} 카드 ${store.settings.wordGoal}장`], ['quiz', `문제 ${core.QUIZ_GOAL}개 (1세트)`], ['time', `공부 ${store.settings.goalMinutes}분`]];
+const STAR_NAMES = s => [['cards', s?.dailyCards ? `${s.itemName} ${s.dailyCards}개` : `${s?.itemName || '카드'} 카드 ${store.settings.wordGoal}장`], ['quiz', `문제 ${core.QUIZ_GOAL}개 (1세트)`], ['time', `공부 ${store.settings.goalMinutes}분`]];
 
 /** 공부방 창문: 오늘 받은 별이 창밖에 뜬다 */
 function windowArt(got) {
@@ -83,7 +85,7 @@ function goalRow(name, g) {
 
 function home() {
   const s = subj(); if (!s) return frame(h('p.empty', null, '학습 자료를 찾지 못했어요. 인터넷과 공부방 PC를 확인하고 다시 열어 주세요.'));
-  const t = core.today(store.events, store.settings, day()), names = STAR_NAMES(s), n = core.streak(store.events, day());
+  const t = core.today(store.events, store.settings, day(), s), names = STAR_NAMES(s), n = core.streak(store.events, day());
   const due = core.reviewLists(store.events, day(), id => allItems().has(id)).due.length;
   const units = core.unitsOf(s, store.settings), cur = units.find(u => u.id === state.unit[s.id]) || null, items = cur ? cur.items : units.flatMap(u => u.items);
   const d = new Date(), total = store.events.filter(e => e.result === 'star').length, all = Object.values(t.goals).every(g => g.done);
@@ -100,14 +102,14 @@ function home() {
       h('button.card.stat.reviewbtn', { type: 'button', onclick: () => go('review') }, icon('box', 'navy'), h('span', null, '오답 복습'), h('b', null, due ? `${due}개` : '없음'))),
     h('section.practice', null,
       h('div.units', { role: 'group', 'aria-label': '단원 고르기' }, [null, ...units].map(u => h('button.chip', { type: 'button', 'aria-pressed': String((u?.id || null) === (cur?.id || null)), onclick: () => { state.unit[s.id] = u?.id || null; const x = document.querySelector('.units').scrollLeft; home(); document.querySelector('.units').scrollLeft = x; } }, u ? u.title : '모든 단원', u?.grade && h('small', null, core.gradeName(u.grade))))),
-      h('div.modes', null, s.modes.filter(m => items.some(FITS[m.id] || (() => false))).map(m => h('button.card.mode', { type: 'button', 'data-mode': m.id, onclick: () => start(m.name, modeSteps(s, m, items)) }, icon(m.id, 'navy'), h('b', null, m.name), h('span', null, m.desc))))));
+      h('div.modes', null, s.modes.filter(m => items.some(FITS[m.id] || (() => false))).map(m => h('button.card.mode', { type: 'button', 'data-mode': m.id, onclick: () => start(m.name, modeSteps(s, m, items)) }, icon(m.icon || m.id, 'navy'), h('b', null, m.name), h('span', null, m.desc))))));
 }
 
 function review() {
   const map = allItems(), { due, later } = core.reviewLists(store.events, day(), id => map.has(id));
   const when = d => { const n = core.diffDays(day(), d); return n <= 0 ? '오늘' : n === 1 ? '내일' : `${n}일 뒤`; };
   const row = s => { const i = map.get(s.item), sub = state.subjects.find(x => x.id === i.subject), en = i.type !== 'sentence';
-    return h('li.card.rv', { 'data-item': i.id }, h('div', null, h('b', { lang: sub.speechLang }, en ? i.question : i.answer), h('span', null, en ? i.answer : i.question)), h('span.tag', { class: s.due <= day() ? 'now' : '' }, when(s.due)), h('small', null, s.wrong ? `${s.wrong}번 틀림` : '헷갈려요'), btn('line', 'bulb', '쉽게 다시 보기', () => openTip(i, sub))); };
+    return h('li.card.rv', { 'data-item': i.id }, h('div', null, h('b', { lang: sub.speechLang }, rich(en ? i.question : i.answer)), h('span', null, rich(en ? i.answer : i.question))), h('span.tag', { class: s.due <= day() ? 'now' : '' }, when(s.due)), h('small', null, s.wrong ? `${s.wrong}번 틀림` : '헷갈려요'), btn('line', i.steps ? 'lesson' : 'bulb', i.steps ? '풀이 보기' : '쉽게 다시 보기', () => openTip(i, sub))); };
   const empty = !due.length && !later.length;
   frame(
     h('section.card.rvhead', null, h('div', null, h('h2', null, due.length ? `오늘 다시 만날 문제가 ${due.length}개 있어요` : empty ? '복습함이 비어 있어요' : '오늘 할 복습은 다 했어요'),
@@ -127,14 +129,14 @@ function stars() {
 
 function reward(done, fresh, newBadges) {
   const t = core.today(store.events, store.settings, day()), got = starsOf(day()), map = allItems(), graded = done.filter(core.isGraded), ok = graded.filter(e => e.result === 'correct').length;
-  const good = [...new Set(done.filter(e => e.result === 'correct' || e.result === 'known').map(e => e.item))].map(id => map.get(id)).filter(i => i?.type === 'word').slice(0, 6);
+  const good = [...new Set(done.filter(e => e.result === 'correct' || e.result === 'known').map(e => e.item))].map(id => map.get(id)).filter(i => i?.type === 'word' || i?.title).slice(0, 6);
   const names = Object.fromEntries(STAR_NAMES(subj()));
   app.replaceChildren(h('div.rewardwrap', null, h('section.card.reward', null, windowArt(got),
     h('div', null, h('h1', null, got.size === 3 ? '오늘 공부를 다 해냈어요' : '오늘도 한 걸음 나아갔어요'),
       h('p.lead', null, fresh.length ? `새 별: ${fresh.map(k => names[k]).join(', ')}` : graded.length ? `이번에 ${graded.length}문제 중 ${ok}문제를 맞혔어요.` : '차근차근 잘하고 있어요.'),
       h('dl', null, [['오늘 공부', t.goals.time.now ? `${t.goals.time.now}분` : '1분 미만'], ['푼 문제', `${t.solved}개`], ['맞힌 문제', `${t.correct}개`], ['연속 학습', `${core.streak(store.events, day())}일`]].map(([a, b]) => h('div', null, h('dt', null, a), h('dd', null, b)))),
       newBadges.length > 0 && h('p.newbadge', null, icon('star', 'gold'), `새 뱃지: ${newBadges.map(b => b.name).join(', ')}`),
-      good.length > 0 && h('p.words', null, h('span', null, '오늘 잘한 것'), good.map(i => h('b', null, i.question))),
+      good.length > 0 && h('p.words', null, h('span', null, '오늘 잘한 것'), good.map(i => h('b', null, i.title || i.question))),
       h('div.row', null, btn('navy start', 'home', '홈으로', () => go('home')), core.reviewLists(store.events, day(), id => map.has(id)).later.length > 0 && btn('line start', 'box', '복습함 보기', () => go('review')))))));
   scrollTo(0, 0);
 }

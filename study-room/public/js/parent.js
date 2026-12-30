@@ -61,7 +61,7 @@ const save = (name, type, text) => {
 
 function dashboard(root, subjects, back) {
   let range = 7, week = 0;
-  const items = new Map(subjects.flatMap(s => s.units.flatMap(u => u.items)).map(i => [i.id, i])), head = i => i.type === 'sentence' ? [i.answer, i.question] : [i.question, i.answer];
+  const items = new Map(subjects.flatMap(s => s.units.flatMap(u => u.items)).map(i => [i.id, i])), head = i => i.type === 'sentence' ? [i.answer, i.question] : [core.plain(i.question), core.plain(i.answer)];
   const stats = h('div.stats'), brief = h('section.card.brief'), settings = h('section.card.settings'), linked = h('p.muted.small');
 
   const drawStats = () => {
@@ -102,7 +102,7 @@ function dashboard(root, subjects, back) {
     const backup = () => save(`공부방-백업-${core.dayOf()}.json`, 'application/json', JSON.stringify({ app: 'study-room', version: 1, savedAt: new Date().toISOString(), events: store.events }));
     const cell = v => { v = String(v ?? ''); if (/^[=+\-@]/.test(v)) v = "'" + v; return `"${v.replace(/"/g, '""')}"`; };
     const R = { correct: '정답', wrong: '오답', known: '알아요', unsure: '헷갈려요', spoken: '따라 말함', practice: '다시 연습' };
-    const csv = () => save(`공부방-기록-${core.dayOf()}.csv`, 'text/csv', '\uFEFF' + [['날짜', '과목', '문제', '정답', '결과', '걸린 시간(초)'], ...store.events.filter(core.isActivity).sort((a, b) => a.t - b.t).map(e => { const i = items.get(e.item); return [e.day, subjects.find(s => s.id === e.subject)?.name || e.subject, i?.question || e.item, i?.answer, R[e.result] || e.result, Math.round(e.ms / 1000)]; })].map(r => r.map(cell).join(',')).join('\r\n'));
+    const csv = () => save(`공부방-기록-${core.dayOf()}.csv`, 'text/csv', '\uFEFF' + [['날짜', '과목', '문제', '정답', '결과', '걸린 시간(초)'], ...store.events.filter(core.isActivity).sort((a, b) => a.t - b.t).map(e => { const i = items.get(e.item); return [e.day, subjects.find(s => s.id === e.subject)?.name || e.subject, i ? core.plain(i.question) : e.item, i && core.plain(i.answer), R[e.result] || e.result, Math.round(e.ms / 1000)]; })].map(r => r.map(cell).join(',')).join('\r\n'));
     settings.replaceChildren(...[h('h2', null, '설정'), step('하루 학습 시간 목표', 'goalMinutes', 5, 60, 5, '분'), step('하루 카드 목표', 'wordGoal', 5, 30, 5, '장'),
       ...subjects.filter(s => s.ready && s.levels?.length > 1).map(level),
       !WEB && h('div.setrow', null, h('span', null, '마이크로 발음 듣기', h('small', null, '켜면 아이 목소리가 기기 회사(구글·애플)의 음성 인식으로 보내질 수 있어요. 앱은 목소리를 저장하지 않아요.')), h('button.switch', { type: 'button', role: 'switch', 'aria-checked': String(store.settings.mic), 'aria-label': '마이크로 발음 듣기', onclick: () => { saveSettings({ mic: !store.settings.mic }); drawSettings(); } }, h('i'))),

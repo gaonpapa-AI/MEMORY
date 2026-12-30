@@ -4,7 +4,7 @@ import path from 'node:path';
 
 const SOON = [['english', '영어'], ['math', '수학'], ['korean', '국어']];
 const SKIP = new Set(['records', 'cache']);
-const TYPES = ['word', 'choice', 'sentence'];
+const TYPES = ['word', 'choice', 'sentence', 'lesson'];
 const str = v => typeof v === 'string' && v.trim() !== '';
 const readJson = f => JSON.parse(fs.readFileSync(f, 'utf8').replace(/^\uFEFF/, ''));
 
@@ -17,7 +17,10 @@ export function checkItem(it) {
   if (!str(it.meaning)) return 'meaning(쉬운 해설)이 비어 있어요';
   if (it.tags !== undefined && !Array.isArray(it.tags)) return 'tags는 목록이어야 해요';
   if (it.example !== undefined && !str(it.example?.text)) return 'example(예문)에 text가 없어요';
-  if (it.type === 'choice') {
+  if (it.steps !== undefined && (!Array.isArray(it.steps) || !it.steps.length || !it.steps.every(s => str(s?.say) && (s.show === undefined || str(s.show))))) return 'steps(풀이과정)는 { "say": "설명", "show": "식" } 꼴의 목록이어야 해요';
+  if (it.type === 'lesson' && !it.steps) return 'lesson(풀이 배우기)에는 steps(풀이과정)가 필요해요';
+  if (it.input !== undefined && !/^-?\d+(\.\d+)?$/.test(it.input?.answer)) return 'input의 answer는 숫자로 써 주세요';
+  if (it.type === 'choice' || it.type === 'lesson') {
     if (!Array.isArray(it.wrong) || !it.wrong.length || !it.wrong.every(str)) return 'wrong(틀린 보기)이 필요해요';
     if (new Set([it.answer, ...it.wrong]).size !== it.wrong.length + 1) return '보기가 서로 겹쳐요';
   }
@@ -68,7 +71,7 @@ export function loadContent(dataDir) {
     units.sort((a, b) => a.order - b.order);
     subjects.push({
       id, name: meta.name || SOON[soon]?.[1] || id, order: meta.order ?? (soon < 0 ? 50 : soon + 1),
-      speechLang: meta.speechLang || 'ko-KR', itemName: meta.itemName || '카드',
+      speechLang: meta.speechLang || 'ko-KR', itemName: meta.itemName || '카드', dailyCards: meta.dailyCards > 0 ? meta.dailyCards : null,
       levels: Array.isArray(meta.levels) ? meta.levels.filter(l => str(l?.id) && str(l.name) && Array.isArray(l.grades) && units.some(u => l.grades.includes(u.grade))) : [], defaultLevel: meta.defaultLevel || null,
       modes: Array.isArray(meta.modes) && meta.modes.length ? meta.modes
         : [{ id: 'cards', name: '카드', desc: '보고 익혀요' }, { id: 'quiz', name: '문제 풀기', desc: '알맞은 답을 골라요' }, { id: 'build', name: '문장 만들기', desc: '순서대로 맞춰요' }],

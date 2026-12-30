@@ -13,7 +13,7 @@ import { Records } from './records.js';
 import { AI, readEnv } from './ai.js';
 import { getCerts } from './certs.js';
 import { programVersion } from './version.js';
-import { summary, addDays } from '../public/js/core.js';
+import { summary, addDays, plain } from '../public/js/core.js';
 
 const QR = createRequire(import.meta.url)('./vendor/qrcode.cjs');
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -99,7 +99,7 @@ const api = {
     if (!/^\d{4}-\d\d-\d\d$/.test(b.week) || Number.isNaN(Date.parse(b.week))) return send(res, 400, { error: '날짜가 올바르지 않아요' });
     const s = summary(records.events, b.week, addDays(b.week, 6)), c = loadContent(DATA);
     const all = new Map(c.subjects.flatMap(x => x.units.flatMap(u => u.items)).map(i => [i.id, i]));
-    const words = s.topWrong.filter(w => all.has(w.item)).slice(0, 5).map(w => { const i = all.get(w.item); return { question: i.question, answer: i.answer, wrong: w.wrong }; });
+    const words = s.topWrong.filter(w => all.has(w.item)).slice(0, 5).map(w => { const i = all.get(w.item); return { question: plain(i.question), answer: plain(i.answer), wrong: w.wrong }; });
     send(res, 200, await ai.briefing(s, words, b.refresh === true));
   },
   'POST /api/pin-reset': (req, res) => { if (!isLocal(req)) return send(res, 403, { error: 'PC에서만 할 수 있어요' }); records.resetPin(); send(res, 200, { ok: true }); },

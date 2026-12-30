@@ -92,10 +92,12 @@ export function summary(events, from, to) {
   };
 }
 
-export function today(events, settings, day) {
+/** 카드 목표는 과목마다 다를 수 있어 지금 과목의 것만 세고, 문제와 시간은 모든 과목을 더한다. */
+export const cardGoal = (settings, subject) => subject?.dailyCards || settings.wordGoal;
+export function today(events, settings, day, subject = null) {
   const s = summary(events, day, day);
   const goals = {
-    cards: { now: s.cards, goal: settings.wordGoal },
+    cards: { now: subject ? summary(events.filter(e => e.subject === subject.id), day, day).cards : s.cards, goal: cardGoal(settings, subject) },
     quiz: { now: s.solved, goal: QUIZ_GOAL },
     time: { now: Math.floor(s.ms / 60000), goal: settings.goalMinutes },
   };
@@ -104,9 +106,9 @@ export function today(events, settings, day) {
 }
 
 /** 새로 받을 별. id가 날짜+종류라서 같은 별을 두 번 받을 수 없다. */
-export function newStars(events, settings, day) {
+export function newStars(events, settings, day, subject = null) {
   const have = new Set(events.filter(e => e.result === 'star').map(e => e.id));
-  return Object.entries(today(events, settings, day).goals)
+  return Object.entries(today(events, settings, day, subject).goals)
     .filter(([k, g]) => g.done && !have.has(`star-${day}-${k}`)).map(([k]) => k);
 }
 
@@ -140,13 +142,13 @@ export function basicTip(item) {
 export function basicBriefing(s) {
   if (!s.solved && !s.cards) return {
     summary: '이 주에는 아직 학습 기록이 없어요. 하루 한 번 앱을 열어 보는 것부터 가볍게 시작해 보세요.',
-    confused: '', tip: '아이가 고른 단어 카드 몇 장만 함께 소리 내어 읽어 보세요.', source: 'basic' };
+    confused: '', tip: '아이가 고른 카드 몇 장만 함께 읽어 보세요.', source: 'basic' };
   const good = s.accuracy === null || s.accuracy >= 80;
   return {
     summary: good ? '한 주 동안 스스로 꾸준히 공부했어요. 배운 내용을 차분히 잘 익혀 가고 있어요.'
       : '한 주 동안 새로운 내용에 열심히 도전했어요. 지금은 익숙해지는 중이니 천천히 반복하면 충분해요.',
     confused: s.topWrong.length ? '아래 내용은 조금 더 자주 만나면 좋아요. 복습함에서 알맞은 날에 다시 나와요.' : '특별히 헷갈려한 내용이 없었어요.',
-    tip: s.topWrong.length ? '식사 시간이나 산책할 때, 헷갈려한 단어를 하나씩 넣어 짧은 문장으로 이야기해 보세요.' : '이번에 배운 단어를 집 안에서 찾아보는 놀이를 해 보세요.',
+    tip: s.topWrong.length ? '식사 시간이나 산책할 때, 헷갈려한 내용을 하나씩 떠올리며 가볍게 이야기해 보세요.' : '이번에 배운 내용을 집 안에서 찾아보는 놀이를 해 보세요.',
     source: 'basic' };
 }
 
@@ -158,7 +160,7 @@ export function shuffle(a, rnd = Math.random) {
 
 /** 보기 만들기: 같은 단원의 다른 낱말에서 고르고, 헷갈리게 겹치는 뜻(avoid)은 뺀다. */
 export function choicesFor(item, pool, field = 'answer', n = 4, rnd = Math.random) {
-  if (item.type === 'choice') return shuffle([item.answer, ...shuffle(item.wrong, rnd).slice(0, n - 1)], rnd);
+  if (item.wrong) return shuffle([item.answer, ...shuffle(item.wrong, rnd).slice(0, n - 1)], rnd);
   const seen = new Set([item[field]]), out = [];
   const ok = pool.filter(p => p.type === 'word' && p.id !== item.id && !(item.avoid || []).includes(p.question) && !(p.avoid || []).includes(item.question));
   const near = p => (p.unitId === item.unitId ? 2 : 0) + (p.tags?.some(t => item.tags?.includes(t)) ? 1 : 0);
@@ -176,6 +178,9 @@ export const gradeName = g => g > 9 ? `고${g - 9}` : g > 6 ? `중${g - 6}` : `$
 /** 지금 고른 수준과 그 수준의 단원. 수준이 없는 과목은 모든 단원을 쓴다. */
 export const levelOf = (subject, settings) => { const l = subject.levels || []; return l.find(x => x.id === settings.levels?.[subject.id]) || l.find(x => x.id === subject.defaultLevel) || l[0] || null; };
 export function unitsOf(subject, settings) { const l = levelOf(subject, settings); return l ? subject.units.filter(u => l.grades.includes(u.grade)) : subject.units; }
+
+/** 수식 표시 {3/4}를 한 줄 글자 3/4로. 목록·기록 파일·AI에 쓴다. */
+export const plain = t => String(t).replace(/(\d?)\{([^{}]*)\/([^{}]*)\}/g, (_, w, a, b) => { const top = /[ ±]/.test(a) ? `(${a})` : a; return w ? `${w} ${top}/${b}` : `${top}/${b}`; }).replace(/\n/g, ', ');
 
 export const piecesOf = item => item.pieces || item.answer.split(/\s+/);
 

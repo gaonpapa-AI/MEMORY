@@ -3,17 +3,19 @@
   "name": "수학",
   "order": 2,
   "speechLang": "ko-KR",
-  "itemName": "개념",
+  "itemName": "풀이 배우기",
+  "dailyCards": 3,
+  "levels": [
+    { "id": "basic", "group": "초등학교", "name": "초등 3~4학년", "grades": [3, 4] },
+    { "id": "hard", "group": "초등학교", "name": "초등 5~6학년", "grades": [5, 6] },
+    { "id": "middle1", "group": "중학교", "name": "중학교 1학년", "grades": [7] },
+    { "id": "middle2", "group": "중학교", "name": "중학교 2학년", "grades": [8] },
+    { "id": "middle3", "group": "중학교", "name": "중학교 3학년", "grades": [9] }
+  ],
+  "defaultLevel": "hard",
   "modes": [
-    {
-      "id": "cards",
-      "name": "개념 카드",
-      "desc": "중요한 말을 익혀요"
-    },
-    {
-      "id": "quiz",
-      "name": "문제 풀기",
-      "desc": "알맞은 답을 골라요"
-    }
+    { "id": "lesson", "name": "풀이 배우기", "desc": "한 단계씩 따라가요" },
+    { "id": "quiz", "name": "문제 풀기", "desc": "알맞은 답을 골라요", "icon": "pencil" },
+    { "id": "write", "name": "직접 답 쓰기", "desc": "숫자를 눌러 써요" }
   ]
 }

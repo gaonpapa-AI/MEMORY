@@ -51,6 +51,25 @@ test('영어 자료: 단어 320, 문장 128, 단원 16, 보기 겹침 없음', (
     if (i.question === 'hair') assert.ok(!o.includes('head'));
   }
 });
+test('수학 자료: 모든 문제에 풀이가 있고, 풀이의 식과 답이 맞는다', () => {
+  const m = loadContent(new URL('../data', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')).subjects.find(s => s.id === 'math'), items = m.units.flatMap(u => u.items);
+  assert.equal(m.units.length, 16); assert.equal(items.filter(i => i.type === 'choice').length, 240); assert.equal(items.filter(i => i.type === 'lesson').length, 54); assert.equal(m.dailyCards, 3);
+  assert.deepEqual(m.levels.map(l => c.unitsOf(m, { levels: { math: l.id } }).length), [5, 5, 2, 2, 2]);
+  // 숫자만 있는 식은 이 검사에서 따로 다시 계산해 본다
+  const val = t => { const e = t.replace(/ \((cm²|%)\)|°/g, '').replace(/%/g, '/100').replace(/,(?=\d{3})/g, '').replace(/(\d)\{(\d+)\/(\d+)\}/g, '($1+$2/$3)').replace(/\{([^{}]+)\/([^{}]+)\}/g, '(($1)/($2))').replace(/²/g, '**2').replace(/³/g, '**3').replace(/−/g, '-').replace(/×/g, '*').replace(/÷/g, '/'); return /^[\d\s.+*/()-]+$/.test(e) && /\d/.test(e) ? Function(`return ${e}`)() : null; };
+  let n = 0;
+  for (const i of items) {
+    assert.ok(i.steps?.length >= 3, i.id); assert.ok(i.wrong.length >= 2 && !i.wrong.includes(i.answer), i.id);
+    for (const t of [...i.steps.map(s => s.show || ''), i.question.endsWith('= ?') ? i.question.replace('?', i.answer) : '']) for (const one of t.split(/,\s{2}|→/)) {
+      const v = one.split('=').map(val); if (v.length > 1 && v.every(x => x !== null)) { n++; for (const x of v) assert.ok(Math.abs(x - v[0]) < 1e-9, `${i.id}: ${t}`); }
+    }
+    if (i.question.endsWith('= ?')) for (const w of i.wrong) { const a = val(i.answer), b = val(w); if (a !== null && b !== null) assert.ok(Math.abs(a - b) > 1e-9, `${i.id} 보기 ${w}`); }
+  }
+  assert.ok(n > 500, `다시 계산한 식 ${n}개`);
+  assert.equal(c.plain('1{3/5} + {−3 ± √5/2}'), '1 3/5 + (−3 ± √5)/2');
+  const e = [1, 2, 3].map(k => ({ ...ev('2026-01-01', 'l' + k, 'known'), subject: 'math' })), st = c.DEFAULT_SETTINGS;
+  assert.deepEqual(c.newStars(e, st, '2026-01-01', m), ['cards']); assert.deepEqual(c.newStars(e, st, '2026-01-01', { id: 'english' }), []);
+});
 test('파일만 넣으면 새 과목이 켜지고, 잘못된 문제는 빠진다', () => {
   const d = tmp(); fs.mkdirSync(d + '/math'); assert.equal(loadContent(d).subjects.find(s => s.id === 'math').ready, false);
   const t = JSON.parse(fs.readFileSync(new URL('../data/_template/math-unit-01.json', import.meta.url), 'utf8')); t.items.push({ id: 'x', type: 'choice', question: '1+1' });

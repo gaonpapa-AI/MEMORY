@@ -1,6 +1,7 @@
 // 학습 화면. 과목 이름을 모른 채 '문제 형식'만 보고 움직이므로 새 과목에도 그대로 쓰인다.
 import { h, icon, btn, dialog } from './dom.js';
-import { choicesFor, piecesOf, shuffle, basicTip, STEP_CAP_MS } from './core.js';
+import { plain, choicesFor, piecesOf, shuffle, basicTip, STEP_CAP_MS } from './core.js';
+import { rich, picture, stepList, solution } from './math.js';
 import { speak, stopSpeak, canSpeak, canListen, listen, heardWell } from './audio.js';
 import { record, store, local, post } from './store.js';
 
@@ -13,8 +14,12 @@ export function listenButtons(text, lang, big = false) {
   return h('div.listen', { class: big ? 'big' : '' }, btn('navy', 'sound', '듣기', play(false)), btn('line', 'slow', '느리게', play(true)));
 }
 
+/** 풀이과정을 한 단계씩 보여 주는 창 */
+export const openSolution = item => { stopSpeak(); return dialog('풀이 과정', solution(item), [['알겠어요', true, 'line']]); };
+
 /** 쉽게 다시 보기: 기본 설명을 바로 보여 주고, AI 설명이 오면 바꿔 끼운다. */
 export function openTip(item, subject) {
+  if (item.steps) return openSolution(item); // 계산은 검산해 둔 풀이를 그대로 쓴다
   const lang = subject.speechLang, box = h('div.tip'), note = h('p.muted.small', { 'aria-live': 'polite' });
   const draw = t => box.replaceChildren(...[
     h('div.tipword', null, h('b', null, item.type === 'word' ? item.question : item.answer), h('span', null, item.type === 'word' ? item.answer : item.question)),
@@ -68,8 +73,8 @@ export function runSession({ root, title, steps, subjects, onEnd }) {
       await save(step2, ok ? 'correct' : 'wrong');
       if (!ok && !step2.again) queue.push({ ...step2, again: true });
       foot.className = 'foot ' + (ok ? 'ok' : 'no');
-      foot.replaceChildren(h('div.say', null, icon(ok ? 'check' : 'retry'), h('div', null, h('b', null, ok ? PRAISE[answered % PRAISE.length] : '괜찮아요, 다시 만나면 돼요'), !ok && h('span', null, '정답은 ', h('strong', null, answerText)))),
-        h('div.row', null, !ok && btn('line', 'bulb', '쉽게 다시 보기', () => openTip(step2.item, subject)), btn(ok ? 'green' : 'orange', 'next', '다음', next, { 'data-next': '' })));
+      foot.replaceChildren(h('div.say', null, icon(ok ? 'check' : 'retry'), h('div', null, h('b', null, ok ? PRAISE[answered % PRAISE.length] : '괜찮아요, 다시 만나면 돼요'), !ok && h('span', null, '정답은 ', h('strong', null, rich(answerText))))),
+        h('div.row', null, step2.item.steps ? btn(ok ? 'line' : 'orange', 'lesson', '풀이 보기', () => openSolution(step2.item)) : !ok && btn('line', 'bulb', '쉽게 다시 보기', () => openTip(step2.item, subject)), btn(ok ? 'green' : step2.item.steps ? 'line' : 'orange', 'next', '다음', next, { 'data-next': '' })));
       foot.querySelector('[data-next]').focus({ preventScroll: true });
     };
     body.className = 'stage ' + step.engine;
@@ -96,12 +101,12 @@ const ENGINES = {
     const field = word && step.ask === 'word' && (sound || !step.listen) ? 'question' : 'answer';
     const right = item[field], shown = field === 'question' && !sound ? item.answer : item.question;
     const opts = choicesFor(item, pool, field);
-    const list = h('div.choices', { class: opts.some(o => o.length > 14) ? 'wide' : '' }, opts.map(o => h('button.choice', { type: 'button', lang: field === 'question' ? lang : null, onclick: e => {
+    const list = h('div.choices', { class: opts.some(o => plain(o).length > 14) ? 'wide' : '' }, opts.map(o => h('button.choice', { type: 'button', value: o, lang: field === 'question' ? lang : null, onclick: e => {
       if (list.dataset.done) return; list.dataset.done = '1';
-      for (const b of list.children) { b.disabled = true; if (b.textContent === right) b.classList.add('right'); }
+      for (const b of list.children) { b.disabled = true; if (b.value === right) b.classList.add('right'); }
       if (o !== right) e.currentTarget.classList.add('miss');
       if (reveal) reveal.classList.remove('hide'); grade(o === right, step, word ? `${item.question} = ${item.answer}` : right);
-    } }, o)));
+    } }, h('span', null, rich(o)))));
     const reveal = sound && h('p.reveal.hide', { lang }, item.question);
     let ask;
     if (sound) {
@@ -109,9 +114,35 @@ const ENGINES = {
       ask = h('div.ask', null, h('p.q', null, field === 'question' ? '잘 듣고 알맞은 단어를 골라요' : '잘 듣고 알맞은 뜻을 골라요'),
         h('div.listen.center', null, h('button.speaker', { type: 'button', 'aria-label': '소리 듣기', onclick: play(false) }, icon('sound')), btn('line', 'slow', '느리게', play(true))), reveal);
       setTimeout(() => list.isConnected && !list.dataset.done && speak(item.question, lang), 350);
-    } else ask = h('div.ask', null, h('p.q', null, word ? (field === 'question' ? `알맞은 ${subject.itemName}을(를) 골라요`.replace('을(를)', josa(subject.itemName)) : '알맞은 뜻을 골라요') : '알맞은 답을 골라요'),
-      h('div.word', { lang: field === 'question' ? null : lang, class: shown.length > 9 ? 'long' : '' }, shown));
+    } else ask = h('div.ask', null, h('p.q', null, word ? (field === 'question' ? `알맞은 ${subject.itemName}을(를) 골라요`.replace('을(를)', josa(subject.itemName)) : '알맞은 뜻을 골라요') : item.ask || '알맞은 답을 골라요'),
+      word ? h('div.word', { lang: field === 'question' ? null : lang, class: shown.length > 9 ? 'long' : '' }, shown) : problem(item));
     return [ask, list];
+  },
+
+  // 풀이 배우기: 문제를 먼저 보고, 풀이를 한 단계씩 펼친다
+  lesson({ step, item, save, next, foot }) {
+    let once = false; const s = stepList(item), total = item.steps.length;
+    const pick = r => async () => { if (once) return; once = true; await save(step, r); next(); };
+    const start = h('p.muted.think', null, '먼저 어떻게 풀지 잠깐 생각해 봐요. 그다음 풀이를 한 단계씩 펼쳐요.'), key = h('p.key.hidden', null, icon('bulb'), h('span', null, rich(item.meaning)));
+    const more = btn('navy big', 'lesson', '풀이 시작', () => {
+      start.remove();
+      if (s.more()) more.lastElementChild.textContent = `다음 단계 (${total - s.left}/${total})`;
+      else { key.classList.remove('hidden'); foot.replaceChildren(btn('line-orange big', 'retry', '헷갈려요', pick('unsure')), btn('navy big', 'check', '알겠어요', pick('known'))); }
+    });
+    foot.replaceChildren(more);
+    return [h('article.card.lq', null, item.title && h('h2', null, item.title), problem(item, true), item.ask && h('p', null, item.ask), key), h('article.card.ls', null, start, s.list)];
+  },
+
+  // 직접 답 쓰기: 숫자판으로 답을 쓴다
+  write({ step, item, grade, foot }) {
+    let v = '', fin = false; const { answer, unit = '' } = item.input, out = h('b.typed', { 'aria-live': 'polite' }), x = unit === 'x';
+    const box = h('div.answerbox', null, x && 'x = ', out, !x && unit);
+    const ok = btn('navy big', 'check', '다 썼어요', () => { fin = true; const good = Number(v) === Number(answer); box.classList.add(good ? 'right' : 'miss'); for (const b of pad.children) b.disabled = true; grade(good, step, item.answer); });
+    const draw = () => { out.textContent = v.replace('-', '−') || '\u00a0'; ok.disabled = !/\d/.test(v); };
+    const press = k => () => { if (fin) return; if (k === '←') v = v.slice(0, -1); else if (k === '−') v = v.startsWith('-') ? v.slice(1) : '-' + v; else if (v.replace('-', '').length < 7) v += k; draw(); };
+    const pad = h('div.pad.numpad', null, ['1', '2', '3', '4', '5', '6', '7', '8', '9', item.grade > 6 ? '−' : '', '0', '←'].map(k => k ? h('button', { type: 'button', 'aria-label': { '←': '지우기', '−': '빼기 부호' }[k], onclick: press(k) }, k) : h('span')));
+    draw(); foot.replaceChildren(ok);
+    return [h('div.ask', null, h('p.q', null, '숫자를 눌러 답을 써요'), problem(item), box), pad];
   },
 
   build({ step, item, lang, grade, foot }) {
@@ -160,4 +191,5 @@ const ENGINES = {
       h('article.card.how', null, h('ol', null, h('li', null, '눈으로 보며 한 번 들어요'), h('li', null, '느리게 듣고 천천히 따라 말해요'), h('li', null, '보통 빠르기로 크게 말해요')), mic, out)];
   },
 };
+const problem = (item, all) => { const n = Math.max(...plain(item.question.replace(/\n/g, '\n\n')).split(', , ').map(t => t.length)); return h('div.problem', null, h('div.word', { class: n > 24 ? 'text' : n > 12 ? 'xlong' : 'long' }, rich(item.question)), (all || item.picture?.before) && picture(item.picture)); };
 const josa = w => ((w.charCodeAt(w.length - 1) - 0xac00) % 28 ? '을' : '를');
