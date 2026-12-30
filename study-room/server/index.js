@@ -12,11 +12,12 @@ import { loadContent, findItem } from './content.js';
 import { Records } from './records.js';
 import { AI, readEnv } from './ai.js';
 import { getCerts } from './certs.js';
+import { programVersion } from './version.js';
 import { summary, addDays } from '../public/js/core.js';
 
 const QR = createRequire(import.meta.url)('./vendor/qrcode.cjs');
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
-const PUBLIC = path.join(ROOT, 'public');
+const PUBLIC = path.join(ROOT, 'public'), VERSION = programVersion();
 const PORT = Number(process.env.STUDY_PORT) || 8800, TLS_PORT = Number(process.env.STUDY_TLS_PORT) || PORT + 43;
 const DATA = process.env.STUDY_DATA || path.join(ROOT, 'data');
 const RUNTIME = process.env.STUDY_RUNTIME || path.join(ROOT, 'runtime');
@@ -73,7 +74,7 @@ function serviceWorker() {
 }
 
 const api = {
-  'GET /api/ping': (req, res) => send(res, 200, { app: 'study-room', ok: true }, undefined, { 'access-control-allow-origin': '*' }),
+  'GET /api/ping': (req, res) => send(res, 200, { app: 'study-room', ok: true, version: VERSION }, undefined, { 'access-control-allow-origin': '*' }),
   'GET /api/content': (req, res) => { const { subjects } = loadContent(DATA); send(res, 200, { subjects }); },
   'GET /api/info': async (req, res) => {
     refreshTls();

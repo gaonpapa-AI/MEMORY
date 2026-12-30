@@ -26,7 +26,7 @@ function frame(...content) {
       state.view === 'home' && s?.levels?.length > 1 && h('label.pick', null, h('span', null, '학년'), levelPicker(s, core.levelOf(s, store.settings).id, id => { saveSettings({ levels: { ...store.settings.levels, [s.id]: id } }); state.unit[s.id] = null; home(); document.querySelector('.level')?.focus(); })),
       btn('line parent', 'lock', '부모 모드', () => { state.inSession = true; openParent(app, state.subjects, () => { state.inSession = false; go('home'); }); })), h('div.content', { class: state.view }, content))));
 }
-function go(view) { state.view = view; ({ home, review, stars })[view](); scrollTo(0, 0); }
+function go(view) { if (state.stale && !state.inSession) return location.reload(); state.view = view; ({ home, review, stars })[view](); scrollTo(0, 0); }
 
 function modeSteps(subject, mode, items, n = COUNT[mode.id]) {
   const fit = items.filter(FITS[mode.id] || (() => false));
@@ -145,7 +145,11 @@ async function loadContent() {
 }
 
 async function boot() {
-  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});
+  if ('serviceWorker' in navigator && window.isSecureContext) {
+    const had = !!navigator.serviceWorker.controller; // 새 화면이 받아지면 공부가 끝난 뒤 저절로 바꾼다
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!had) return; state.stale = true; if (!state.inSession && !document.querySelector('.veil,.rewardwrap')) location.reload(); });
+    navigator.serviceWorker.register('/sw.js').catch(() => {});
+  }
   [state.subjects] = await Promise.all([loadContent(), openStore(), voicesReady()]);
   go('home');
   const again = async () => { if (await sync() && !state.inSession && !document.querySelector('.veil,.rewardwrap')) go(state.view); };

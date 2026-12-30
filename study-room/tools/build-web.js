@@ -7,7 +7,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..'), OUT 
 fs.rmSync(OUT, { recursive: true, force: true });
 const edit = (from, to, pairs = []) => {
   let s = fs.readFileSync(at(from), 'utf8');
-  for (const [a, b] of pairs) { if (!s.includes(a)) throw new Error(`${from}: 바꿀 곳을 찾지 못했어요: ${a}`); s = s.replaceAll(a, b); }
+  for (const [a, b] of pairs) { if (a instanceof RegExp ? !a.test(s) : !s.includes(a)) throw new Error(`${from}: 바꿀 곳을 찾지 못했어요: ${a}`); s = a instanceof RegExp ? s.replace(a, b) : s.replaceAll(a, b); }
   fs.mkdirSync(path.dirname(path.join(OUT, to)), { recursive: true }); fs.writeFileSync(path.join(OUT, to), s);
 };
 edit('public/index.html', 'index.html', [
@@ -16,7 +16,7 @@ edit('public/index.html', 'index.html', [
   ['<script type="module" src="js/app.js">', '<script type="module" src="js/web.js"></script>\n<script type="module" src="js/app.js">'],
 ]);
 edit('public/css/app.css', 'css/app.css', [['url(/fonts/', 'url(../fonts/']]);
-edit('public/js/app.js', 'js/app.js', [["'/icons/", "'icons/"], ["if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('/sw.js').catch(() => {});", '']]);
+edit('public/js/app.js', 'js/app.js', [["'/icons/", "'icons/"], [/  if \('serviceWorker' in navigator[\s\S]*?\n  \}\n/, '']]);
 for (const f of ['core', 'store', 'audio', 'dom', 'session', 'sha256', 'parent']) edit(`public/js/${f}.js`, `js/${f}.js`);
 edit('web/web.js', 'js/web.js');
 const { subjects, problems } = loadContent(at('data'));

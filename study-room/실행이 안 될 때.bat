@@ -9,6 +9,7 @@ if not exist "%NODE%" (
   powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\setup-node.ps1"
   set "NODE=%~dp0runtime\node.exe"
 )
+"%NODE%" server\replace.js
 echo 공부하는 동안 이 창을 닫지 마세요.
 start "" cmd /c "timeout /t 3 >nul & start http://127.0.0.1:8800/start"
 "%NODE%" server\index.js
