@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 3,
+  "unit": {
+    "id": "en-u1",
+    "order": 1,
+    "title": "나와 가족"
+  },
+  "items": [
+    {"id": "en-u1-w-family", "type": "word", "question": "family", "answer": "가족", "meaning": "함께 사는 엄마, 아빠, 형제자매를 한꺼번에 부르는 말이에요.", "sound": "패밀리", "example": {"text": "I love my family.", "meaning": "나는 우리 가족을 사랑해요."}, "tags": ["가족"]},
+    {"id": "en-u1-w-mother", "type": "word", "question": "mother", "answer": "어머니, 엄마", "meaning": "나를 낳고 길러 주신 분이에요. 편하게 부를 때는 mom이라고 해요.", "sound": "", "example": {"text": "My mother is kind.", "meaning": "우리 어머니는 친절해요."}, "tags": ["가족"]},
+    {"id": "en-u1-w-father", "type": "word", "question": "father", "answer": "아버지, 아빠", "meaning": "엄마와 함께 나를 길러 주시는 분이에요. 편하게 부를 때는 dad라고 해요.", "sound": "", "example": {"text": "My father is tall.", "meaning": "우리 아버지는 키가 커요."}, "tags": ["가족"]},
+    {"id": "en-u1-w-brother", "type": "word", "question": "brother", "answer": "남자 형제", "meaning": "형, 오빠, 남동생을 모두 brother라고 해요.", "sound": "", "example": {"text": "He is my brother.", "meaning": "그는 나의 남자 형제예요."}, "tags": ["가족"]},
+    {"id": "en-u1-w-sister", "type": "word", "question": "sister", "answer": "여자 형제", "meaning": "누나, 언니, 여동생을 모두 sister라고 해요.", "sound": "시스터", "example": {"text": "She is my sister.", "meaning": "그녀는 나의 여자 형제예요."}, "tags": ["가족"]},
+    {"id": "en-u1-w-baby", "type": "word", "question": "baby", "answer": "아기", "meaning": "태어난 지 얼마 안 된 어린 아이예요.", "sound": "베이비", "example": {"text": "The baby is small.", "meaning": "그 아기는 작아요."}, "tags": ["사람"]},
+    {"id": "en-u1-w-friend", "type": "word", "question": "friend", "answer": "친구", "meaning": "함께 놀고 서로 도와주는 사이예요.", "sound": "프렌드", "example": {"text": "You are my friend.", "meaning": "너는 내 친구야."}, "tags": ["사람"]},
+    {"id": "en-u1-w-name", "type": "word", "question": "name", "answer": "이름", "meaning": "사람이나 물건을 부르는 말이에요.", "sound": "네임", "example": {"text": "My name is Mina.", "meaning": "내 이름은 미나예요."}, "tags": ["사람"]},
+    {"id": "en-u1-w-boy", "type": "word", "question": "boy", "answer": "남자아이", "meaning": "어린 남자를 말해요.", "sound": "보이", "example": {"text": "The boy is happy.", "meaning": "그 남자아이는 행복해요."}, "tags": ["사람"]},
+    {"id": "en-u1-w-girl", "type": "word", "question": "girl", "answer": "여자아이", "meaning": "어린 여자를 말해요.", "sound": "걸", "example": {"text": "The girl is my friend.", "meaning": "그 여자아이는 내 친구예요."}, "tags": ["사람"]},
+    {"id": "en-u1-w-face", "type": "word", "question": "face", "answer": "얼굴", "meaning": "눈, 코, 입이 있는 곳이에요.", "sound": "페이스", "example": {"text": "Wash your face.", "meaning": "얼굴을 씻으세요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-eye", "type": "word", "question": "eye", "answer": "눈 (보는 눈)", "meaning": "무엇을 볼 때 쓰는 몸의 한 부분이에요. 두 눈은 eyes라고 해요.", "sound": "아이", "example": {"text": "Close your eyes.", "meaning": "눈을 감으세요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-nose", "type": "word", "question": "nose", "answer": "코", "meaning": "냄새를 맡을 때 써요.", "sound": "노우즈", "example": {"text": "My nose is cold.", "meaning": "내 코가 차가워요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-mouth", "type": "word", "question": "mouth", "answer": "입", "meaning": "말하고 먹을 때 써요.", "sound": "", "example": {"text": "Open your mouth.", "meaning": "입을 벌리세요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-ear", "type": "word", "question": "ear", "answer": "귀", "meaning": "소리를 들을 때 써요. 두 귀는 ears라고 해요.", "sound": "이어", "example": {"text": "A rabbit has long ears.", "meaning": "토끼는 긴 귀를 가지고 있어요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-hand", "type": "word", "question": "hand", "answer": "손", "meaning": "물건을 잡을 때 써요. 두 손은 hands라고 해요.", "sound": "핸드", "example": {"text": "Wash your hands.", "meaning": "손을 씻으세요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-foot", "type": "word", "question": "foot", "answer": "발", "meaning": "걸을 때 땅에 닿는 곳이에요. 두 발은 feet라고 해요.", "sound": "풋", "example": {"text": "This is my foot.", "meaning": "이것은 내 발이에요."}, "tags": ["몸"]},
+    {"id": "en-u1-w-head", "type": "word", "question": "head", "answer": "머리 (몸의 맨 윗부분)", "meaning": "얼굴과 귀가 있는 몸의 맨 윗부분이에요.", "sound": "헤드", "example": {"text": "Touch your head.", "meaning": "머리를 만져 보세요."}, "tags": ["몸"], "avoid": ["hair"]},
+    {"id": "en-u1-w-hair", "type": "word", "question": "hair", "answer": "머리카락", "meaning": "머리에 나는 털이에요.", "sound": "헤어", "example": {"text": "She has long hair.", "meaning": "그녀는 머리카락이 길어요."}, "tags": ["몸"], "avoid": ["head"]},
+    {"id": "en-u1-w-leg", "type": "word", "question": "leg", "answer": "다리 (몸)", "meaning": "걷고 뛸 때 쓰는 몸의 부분이에요. 두 다리는 legs라고 해요.", "sound": "레그", "example": {"text": "A dog has four legs.", "meaning": "개는 다리가 네 개예요."}, "tags": ["몸"]},
+    {"id": "en-u1-s-01", "type": "sentence", "question": "만나서 반가워요.", "answer": "Nice to meet you.", "meaning": "처음 만난 사람에게 하는 인사예요.", "example": {"text": "Nice to meet you.", "meaning": "만나서 반가워요."}, "blank": {"answer": "meet", "wrong": ["eat", "read", "draw"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-02", "type": "sentence", "question": "내 이름은 미나예요.", "answer": "My name is Mina.", "meaning": "내 이름을 알려 줄 때 써요. Mina 자리에 내 이름을 넣어 보세요.", "example": {"text": "My name is Mina.", "meaning": "내 이름은 미나예요."}, "blank": {"answer": "name", "wrong": ["hand", "face", "nose"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-03", "type": "sentence", "question": "오늘 어떻게 지내요?", "answer": "How are you today?", "meaning": "상대방의 기분이나 안부를 물을 때 써요.", "example": {"text": "How are you today?", "meaning": "오늘 어떻게 지내요?"}, "blank": {"answer": "How", "wrong": ["Who", "What", "Where"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-04", "type": "sentence", "question": "나는 잘 지내요, 고마워요.", "answer": "I am fine, thank you.", "meaning": "How are you? 하고 물으면 이렇게 대답할 수 있어요.", "example": {"text": "I am fine, thank you.", "meaning": "나는 잘 지내요, 고마워요."}, "blank": {"answer": "fine", "wrong": ["sad", "hungry", "cold"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-05", "type": "sentence", "question": "이분은 우리 어머니예요.", "answer": "This is my mother.", "meaning": "옆에 있는 사람을 소개할 때 This is를 써요.", "example": {"text": "This is my mother.", "meaning": "이분은 우리 어머니예요."}, "blank": {"answer": "mother", "wrong": ["father", "sister", "friend"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-06", "type": "sentence", "question": "그는 나의 남자 형제예요.", "answer": "He is my brother.", "meaning": "남자 한 명을 말할 때 He is를 써요.", "example": {"text": "He is my brother.", "meaning": "그는 나의 남자 형제예요."}, "blank": {"answer": "brother", "wrong": ["sister", "mother", "baby"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-07", "type": "sentence", "question": "몇 살이에요?", "answer": "How old are you?", "meaning": "나이를 물을 때 써요.", "example": {"text": "How old are you?", "meaning": "몇 살이에요?"}, "blank": {"answer": "old", "wrong": ["long", "cold", "happy"]}, "tags": ["회화", "나와 가족"]},
+    {"id": "en-u1-s-08", "type": "sentence", "question": "나는 열 살이에요.", "answer": "I am ten years old.", "meaning": "내 나이를 말할 때 써요. ten 자리에 내 나이를 넣어 보세요.", "example": {"text": "I am ten years old.", "meaning": "나는 열 살이에요."}, "blank": {"answer": "ten", "wrong": ["two", "six", "nine"]}, "tags": ["회화", "나와 가족"]}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "subject": "math",
+  "grade": 3,
+  "unit": {
+    "id": "ma-u1",
+    "order": 1,
+    "title": "덧셈과 뺄셈"
+  },
+  "items": [
+    {
+      "id": "ma-u1-c-01",
+      "type": "choice",
+      "question": "25 + 17 = ?",
+      "answer": "42",
+      "wrong": [
+        "32",
+        "41",
+        "43"
+      ],
+      "meaning": "5와 7을 더하면 12예요. 10은 십의 자리로 올려요.",
+      "example": {
+        "text": "사탕 25개와 17개를 모으면 42개예요.",
+        "meaning": ""
+      },
+      "tags": [
+        "덧셈"
+      ]
+    },
+    {
+      "id": "ma-u1-c-02",
+      "type": "choice",
+      "question": "40 - 13 = ?",
+      "answer": "27",
+      "wrong": [
+        "37",
+        "33",
+        "26"
+      ],
+      "meaning": "0에서 3을 뺄 수 없어서 십의 자리에서 10을 빌려 와요.",
+      "example": {
+        "text": "40쪽 책에서 13쪽을 읽으면 27쪽이 남아요.",
+        "meaning": ""
+      },
+      "tags": [
+        "뺄셈"
+      ]
+    }
+  ]
+}

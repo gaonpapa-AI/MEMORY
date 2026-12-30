@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 3,
+  "unit": {
+    "id": "en-u2",
+    "order": 2,
+    "title": "동물과 색깔"
+  },
+  "items": [
+    {"id": "en-u2-w-dog", "type": "word", "question": "dog", "answer": "개", "meaning": "사람과 친하고 멍멍 짖는 동물이에요.", "sound": "도그", "example": {"text": "I have a dog.", "meaning": "나는 개를 키워요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-cat", "type": "word", "question": "cat", "answer": "고양이", "meaning": "야옹 하고 우는 동물이에요.", "sound": "캣", "example": {"text": "The cat is cute.", "meaning": "그 고양이는 귀여워요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-bird", "type": "word", "question": "bird", "answer": "새", "meaning": "날개가 있는 동물이에요.", "sound": "버드", "example": {"text": "The bird can fly.", "meaning": "그 새는 날 수 있어요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-fish", "type": "word", "question": "fish", "answer": "물고기", "meaning": "물속에서 헤엄치는 동물이에요.", "sound": "피시", "example": {"text": "A fish can swim.", "meaning": "물고기는 헤엄칠 수 있어요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-rabbit", "type": "word", "question": "rabbit", "answer": "토끼", "meaning": "귀가 길고 깡충깡충 뛰는 동물이에요.", "sound": "래빗", "example": {"text": "The rabbit is white.", "meaning": "그 토끼는 하얀색이에요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-lion", "type": "word", "question": "lion", "answer": "사자", "meaning": "힘이 센 동물이에요. 수사자는 갈기가 있어요.", "sound": "라이언", "example": {"text": "The lion is big.", "meaning": "그 사자는 커요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-bear", "type": "word", "question": "bear", "answer": "곰", "meaning": "몸집이 크고 털이 많은 동물이에요.", "sound": "베어", "example": {"text": "I see a brown bear.", "meaning": "갈색 곰이 보여요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-monkey", "type": "word", "question": "monkey", "answer": "원숭이", "meaning": "나무를 잘 타는 동물이에요.", "sound": "멍키", "example": {"text": "A monkey likes bananas.", "meaning": "원숭이는 바나나를 좋아해요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-elephant", "type": "word", "question": "elephant", "answer": "코끼리", "meaning": "코가 길고 몸집이 아주 큰 동물이에요.", "sound": "엘러펀트", "example": {"text": "An elephant has a long nose.", "meaning": "코끼리는 코가 길어요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-pig", "type": "word", "question": "pig", "answer": "돼지", "meaning": "꿀꿀 하고 우는 동물이에요.", "sound": "피그", "example": {"text": "The pig is pink.", "meaning": "그 돼지는 분홍색이에요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-duck", "type": "word", "question": "duck", "answer": "오리", "meaning": "꽥꽥 하고 울고 물에서 헤엄치는 동물이에요.", "sound": "덕", "example": {"text": "The duck is yellow.", "meaning": "그 오리는 노란색이에요."}, "tags": ["동물"]},
+    {"id": "en-u2-w-red", "type": "word", "question": "red", "answer": "빨간색", "meaning": "잘 익은 사과나 소방차에서 볼 수 있는 색이에요.", "sound": "레드", "example": {"text": "The apple is red.", "meaning": "그 사과는 빨간색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-blue", "type": "word", "question": "blue", "answer": "파란색", "meaning": "맑은 하늘의 색이에요.", "sound": "블루", "example": {"text": "The sky is blue.", "meaning": "하늘은 파란색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-yellow", "type": "word", "question": "yellow", "answer": "노란색", "meaning": "바나나와 병아리의 색이에요.", "sound": "옐로우", "example": {"text": "The banana is yellow.", "meaning": "그 바나나는 노란색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-green", "type": "word", "question": "green", "answer": "초록색", "meaning": "풀과 나뭇잎의 색이에요.", "sound": "그린", "example": {"text": "The tree is green.", "meaning": "그 나무는 초록색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-white", "type": "word", "question": "white", "answer": "하얀색", "meaning": "눈과 우유의 색이에요.", "sound": "와이트", "example": {"text": "Snow is white.", "meaning": "눈은 하얀색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-black", "type": "word", "question": "black", "answer": "검은색", "meaning": "깜깜한 밤 같은 색이에요.", "sound": "블랙", "example": {"text": "My bag is black.", "meaning": "내 가방은 검은색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-pink", "type": "word", "question": "pink", "answer": "분홍색", "meaning": "빨간색에 하얀색을 섞은 색이에요.", "sound": "핑크", "example": {"text": "I like the pink hat.", "meaning": "나는 그 분홍색 모자가 좋아요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-brown", "type": "word", "question": "brown", "answer": "갈색", "meaning": "나무줄기와 초콜릿의 색이에요.", "sound": "브라운", "example": {"text": "The dog is brown.", "meaning": "그 개는 갈색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-w-purple", "type": "word", "question": "purple", "answer": "보라색", "meaning": "빨간색과 파란색을 섞은 색이에요.", "sound": "퍼플", "example": {"text": "The grapes are purple.", "meaning": "그 포도는 보라색이에요."}, "tags": ["색깔"]},
+    {"id": "en-u2-s-01", "type": "sentence", "question": "이것은 무엇이에요?", "answer": "What is this?", "meaning": "물건이나 동물의 이름을 물을 때 써요.", "example": {"text": "What is this?", "meaning": "이것은 무엇이에요?"}, "blank": {"answer": "What", "wrong": ["Who", "Where", "How"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-02", "type": "sentence", "question": "그것은 토끼예요.", "answer": "It is a rabbit.", "meaning": "What is this? 하고 물으면 이렇게 대답해요.", "example": {"text": "It is a rabbit.", "meaning": "그것은 토끼예요."}, "blank": {"answer": "rabbit", "wrong": ["lion", "duck", "monkey"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-03", "type": "sentence", "question": "나는 개를 좋아해요.", "answer": "I like dogs.", "meaning": "내가 좋아하는 것을 말할 때 I like를 써요.", "example": {"text": "I like dogs.", "meaning": "나는 개를 좋아해요."}, "blank": {"answer": "dogs", "wrong": ["cats", "birds", "pigs"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-04", "type": "sentence", "question": "고양이를 좋아해요?", "answer": "Do you like cats?", "meaning": "상대방이 좋아하는지 물을 때 써요.", "example": {"text": "Do you like cats?", "meaning": "고양이를 좋아해요?"}, "blank": {"answer": "cats", "wrong": ["dogs", "bears", "ducks"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-05", "type": "sentence", "question": "네, 그래요.", "answer": "Yes, I do.", "meaning": "Do you로 물었을 때 그렇다고 하는 대답이에요.", "example": {"text": "Yes, I do.", "meaning": "네, 그래요."}, "blank": {"answer": "Yes", "wrong": ["No", "Who", "How"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-06", "type": "sentence", "question": "그것은 무슨 색이에요?", "answer": "What color is it?", "meaning": "색깔을 물을 때 써요.", "example": {"text": "What color is it?", "meaning": "그것은 무슨 색이에요?"}, "blank": {"answer": "color", "wrong": ["name", "day", "time"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-07", "type": "sentence", "question": "그것은 노란색이에요.", "answer": "It is yellow.", "meaning": "색깔을 말할 때 It is 뒤에 색 이름을 넣어요.", "example": {"text": "It is yellow.", "meaning": "그것은 노란색이에요."}, "blank": {"answer": "yellow", "wrong": ["black", "pink", "green"]}, "tags": ["회화", "동물과 색깔"]},
+    {"id": "en-u2-s-08", "type": "sentence", "question": "저 새를 보세요.", "answer": "Look at the bird.", "meaning": "무엇을 보라고 말할 때 Look at을 써요.", "example": {"text": "Look at the bird.", "meaning": "저 새를 보세요."}, "blank": {"answer": "bird", "wrong": ["fish", "cat", "bear"]}, "tags": ["회화", "동물과 색깔"]}
+  ]
+}

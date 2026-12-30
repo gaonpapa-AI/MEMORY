@@ -1,0 +1,30 @@
+{
+  "id": "english",
+  "name": "영어",
+  "order": 1,
+  "speechLang": "en-US",
+  "itemName": "단어",
+  "modes": [
+    {
+      "id": "cards",
+      "name": "단어 카드",
+      "desc": "보고 듣고 익혀요"
+    },
+    {
+      "id": "quiz",
+      "name": "듣기 퀴즈",
+      "desc": "소리를 듣고 골라요",
+      "listen": true
+    },
+    {
+      "id": "build",
+      "name": "문장 만들기",
+      "desc": "단어를 순서대로 톡톡"
+    },
+    {
+      "id": "speak",
+      "name": "따라 말하기",
+      "desc": "듣고 똑같이 말해요"
+    }
+  ]
+}

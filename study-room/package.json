@@ -1,0 +1,13 @@
+{
+  "name": "my-study-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "나만의 공부방 - 초등학생용 태블릿 학습 웹앱",
+  "type": "module",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node server/index.js",
+    "check": "node tools/check-data.js",
+    "test": "node --test"
+  }
+}

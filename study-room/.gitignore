@@ -1,0 +1,6 @@
+# 비밀 키와 아이의 기록은 절대 올리지 않습니다
+.env
+data/records/
+data/cache/
+runtime/
+node_modules/

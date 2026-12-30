@@ -1,0 +1,29 @@
+{
+  "id": "korean",
+  "name": "국어",
+  "order": 3,
+  "speechLang": "ko-KR",
+  "itemName": "낱말",
+  "modes": [
+    {
+      "id": "cards",
+      "name": "낱말 카드",
+      "desc": "뜻을 익혀요"
+    },
+    {
+      "id": "quiz",
+      "name": "낱말 퀴즈",
+      "desc": "알맞은 답을 골라요"
+    },
+    {
+      "id": "build",
+      "name": "문장 만들기",
+      "desc": "낱말을 순서대로 톡톡"
+    },
+    {
+      "id": "speak",
+      "name": "소리 내어 읽기",
+      "desc": "듣고 따라 읽어요"
+    }
+  ]
+}

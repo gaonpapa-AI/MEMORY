@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 4,
+  "unit": {
+    "id": "en-u5",
+    "order": 5,
+    "title": "날씨와 하루"
+  },
+  "items": [
+    {"id": "en-u5-w-sun", "type": "word", "question": "sun", "answer": "해, 태양", "meaning": "낮에 하늘에서 밝게 빛나요.", "sound": "선", "example": {"text": "The sun is hot.", "meaning": "태양은 뜨거워요."}, "tags": ["날씨"]},
+    {"id": "en-u5-w-rain", "type": "word", "question": "rain", "answer": "비", "meaning": "구름에서 내리는 물방울이에요.", "sound": "레인", "example": {"text": "I like the rain.", "meaning": "나는 비를 좋아해요."}, "tags": ["날씨"]},
+    {"id": "en-u5-w-snow", "type": "word", "question": "snow", "answer": "눈 (하늘에서 내리는 눈)", "meaning": "추운 날 하늘에서 내리는 하얀 눈이에요.", "sound": "스노우", "example": {"text": "The snow is white.", "meaning": "그 눈은 하얀색이에요."}, "tags": ["날씨"]},
+    {"id": "en-u5-w-wind", "type": "word", "question": "wind", "answer": "바람", "meaning": "공기가 움직이는 거예요.", "sound": "윈드", "example": {"text": "The wind is cold.", "meaning": "바람이 차가워요."}, "tags": ["날씨"]},
+    {"id": "en-u5-w-cloud", "type": "word", "question": "cloud", "answer": "구름", "meaning": "하늘에 떠 있는 하얗거나 회색인 것이에요.", "sound": "클라우드", "example": {"text": "Look at the big cloud.", "meaning": "저 큰 구름을 보세요."}, "tags": ["날씨"]},
+    {"id": "en-u5-w-hot", "type": "word", "question": "hot", "answer": "더운, 뜨거운", "meaning": "여름 날씨나 뜨거운 음식을 말할 때 써요.", "sound": "핫", "example": {"text": "It is hot today.", "meaning": "오늘은 더워요."}, "tags": ["날씨", "느낌"]},
+    {"id": "en-u5-w-cold", "type": "word", "question": "cold", "answer": "추운, 차가운", "meaning": "겨울 날씨나 차가운 물을 말할 때 써요.", "sound": "콜드", "example": {"text": "The water is cold.", "meaning": "그 물은 차가워요."}, "tags": ["날씨", "느낌"]},
+    {"id": "en-u5-w-morning", "type": "word", "question": "morning", "answer": "아침", "meaning": "해가 뜨고 하루가 시작되는 때예요.", "sound": "모닝", "example": {"text": "Good morning!", "meaning": "좋은 아침이에요!"}, "tags": ["시간"]},
+    {"id": "en-u5-w-afternoon", "type": "word", "question": "afternoon", "answer": "오후", "meaning": "점심때가 지난 뒤부터 저녁이 되기 전까지예요.", "sound": "애프터눈", "example": {"text": "Good afternoon!", "meaning": "안녕하세요! (오후 인사)"}, "tags": ["시간"]},
+    {"id": "en-u5-w-night", "type": "word", "question": "night", "answer": "밤", "meaning": "해가 지고 깜깜한 때예요. 가운데 gh는 소리가 나지 않아요.", "sound": "나이트", "example": {"text": "Good night!", "meaning": "잘 자요!"}, "tags": ["시간"]},
+    {"id": "en-u5-w-today", "type": "word", "question": "today", "answer": "오늘", "meaning": "지금 이날을 말해요.", "sound": "투데이", "example": {"text": "Today is my birthday.", "meaning": "오늘은 내 생일이에요."}, "tags": ["시간"]},
+    {"id": "en-u5-w-tomorrow", "type": "word", "question": "tomorrow", "answer": "내일", "meaning": "오늘의 바로 다음 날이에요.", "sound": "투마로우", "example": {"text": "See you tomorrow.", "meaning": "내일 만나요."}, "tags": ["시간"]},
+    {"id": "en-u5-w-run", "type": "word", "question": "run", "answer": "달리다", "meaning": "빠르게 뛰어가는 거예요.", "sound": "런", "example": {"text": "I can run fast.", "meaning": "나는 빨리 달릴 수 있어요."}, "tags": ["움직임"]},
+    {"id": "en-u5-w-swim", "type": "word", "question": "swim", "answer": "수영하다", "meaning": "물에서 헤엄치는 거예요.", "sound": "스윔", "example": {"text": "I can swim.", "meaning": "나는 수영할 수 있어요."}, "tags": ["움직임"]},
+    {"id": "en-u5-w-jump", "type": "word", "question": "jump", "answer": "점프하다", "meaning": "두 발로 땅을 차고 위로 뛰어오르는 거예요.", "sound": "점프", "example": {"text": "Jump up high!", "meaning": "높이 점프해 보세요!"}, "tags": ["움직임"]},
+    {"id": "en-u5-w-walk", "type": "word", "question": "walk", "answer": "걷다", "meaning": "한 발씩 천천히 가는 거예요. 가운데 l은 소리가 나지 않아요.", "sound": "워크", "example": {"text": "I walk to school.", "meaning": "나는 학교에 걸어가요."}, "tags": ["움직임"]},
+    {"id": "en-u5-w-soccer", "type": "word", "question": "soccer", "answer": "축구", "meaning": "발로 공을 차서 골대에 넣는 운동이에요.", "sound": "사커", "example": {"text": "We play soccer.", "meaning": "우리는 축구를 해요."}, "tags": ["놀이"]},
+    {"id": "en-u5-w-park", "type": "word", "question": "park", "answer": "공원", "meaning": "나무와 놀이터가 있어 쉬거나 노는 곳이에요.", "sound": "파크", "example": {"text": "Let's go to the park.", "meaning": "공원에 가자."}, "tags": ["장소"]},
+    {"id": "en-u5-w-happy", "type": "word", "question": "happy", "answer": "행복한", "meaning": "기분이 아주 좋을 때 써요.", "sound": "해피", "example": {"text": "I am happy.", "meaning": "나는 행복해요."}, "tags": ["느낌"]},
+    {"id": "en-u5-w-sad", "type": "word", "question": "sad", "answer": "슬픈", "meaning": "마음이 아프고 눈물이 날 것 같을 때 써요.", "sound": "새드", "example": {"text": "The boy is sad.", "meaning": "그 남자아이는 슬퍼요."}, "tags": ["느낌"]},
+    {"id": "en-u5-s-01", "type": "sentence", "question": "오늘 날씨가 어때요?", "answer": "How is the weather today?", "meaning": "날씨를 물을 때 써요. weather는 '날씨'예요.", "example": {"text": "How is the weather today?", "meaning": "오늘 날씨가 어때요?"}, "blank": {"answer": "weather", "wrong": ["window", "water", "teacher"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-02", "type": "sentence", "question": "오늘은 추워요.", "answer": "It is cold today.", "meaning": "날씨를 말할 때는 It is로 시작해요.", "example": {"text": "It is cold today.", "meaning": "오늘은 추워요."}, "blank": {"answer": "cold", "wrong": ["hot", "happy", "sad"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-03", "type": "sentence", "question": "축구하자.", "answer": "Let's play soccer.", "meaning": "함께 운동하자고 말할 때 Let's play를 써요.", "example": {"text": "Let's play soccer.", "meaning": "축구하자."}, "blank": {"answer": "soccer", "wrong": ["baseball", "tennis", "basketball"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-04", "type": "sentence", "question": "높이 점프할 수 있어요?", "answer": "Can you jump high?", "meaning": "할 수 있는지 물을 때 Can you를 써요.", "example": {"text": "Can you jump high?", "meaning": "높이 점프할 수 있어요?"}, "blank": {"answer": "jump", "wrong": ["run", "swim", "walk"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-05", "type": "sentence", "question": "나는 오늘 행복해요.", "answer": "I am happy today.", "meaning": "내 기분을 말할 때 I am을 써요.", "example": {"text": "I am happy today.", "meaning": "나는 오늘 행복해요."}, "blank": {"answer": "happy", "wrong": ["sad", "cold", "hungry"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-06", "type": "sentence", "question": "내일 만나요.", "answer": "See you tomorrow.", "meaning": "헤어질 때 하는 인사예요.", "example": {"text": "See you tomorrow.", "meaning": "내일 만나요."}, "blank": {"answer": "tomorrow", "wrong": ["today", "night", "morning"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-07", "type": "sentence", "question": "좋은 하루 보내세요.", "answer": "Have a good day.", "meaning": "헤어질 때 상대방에게 하는 따뜻한 인사예요.", "example": {"text": "Have a good day.", "meaning": "좋은 하루 보내세요."}, "blank": {"answer": "day", "wrong": ["night", "book", "time"]}, "tags": ["회화", "날씨와 하루"]},
+    {"id": "en-u5-s-08", "type": "sentence", "question": "나는 공원에 걸어가요.", "answer": "I walk to the park.", "meaning": "to는 어디로 가는지 말할 때 써요.", "example": {"text": "I walk to the park.", "meaning": "나는 공원에 걸어가요."}, "blank": {"answer": "walk", "wrong": ["run", "swim", "jump"]}, "tags": ["회화", "날씨와 하루"]}
+  ]
+}

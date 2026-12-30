@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 4,
+  "unit": {
+    "id": "en-u4",
+    "order": 4,
+    "title": "즐거운 학교"
+  },
+  "items": [
+    {"id": "en-u4-w-school", "type": "word", "question": "school", "answer": "학교", "meaning": "친구들과 함께 공부하는 곳이에요.", "sound": "스쿨", "example": {"text": "I go to school.", "meaning": "나는 학교에 가요."}, "tags": ["학교"]},
+    {"id": "en-u4-w-teacher", "type": "word", "question": "teacher", "answer": "선생님", "meaning": "학교에서 우리를 가르쳐 주시는 분이에요.", "sound": "티처", "example": {"text": "My teacher is kind.", "meaning": "우리 선생님은 친절해요."}, "tags": ["학교", "사람"]},
+    {"id": "en-u4-w-student", "type": "word", "question": "student", "answer": "학생", "meaning": "학교에서 배우는 사람이에요.", "sound": "스튜던트", "example": {"text": "I am a student.", "meaning": "나는 학생이에요."}, "tags": ["학교", "사람"]},
+    {"id": "en-u4-w-book", "type": "word", "question": "book", "answer": "책", "meaning": "글과 그림이 있어서 읽는 물건이에요.", "sound": "북", "example": {"text": "This book is fun.", "meaning": "이 책은 재미있어요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-pencil", "type": "word", "question": "pencil", "answer": "연필", "meaning": "글씨를 쓰고 지울 수 있는 물건이에요.", "sound": "펜슬", "example": {"text": "I have a pencil.", "meaning": "나는 연필이 있어요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-eraser", "type": "word", "question": "eraser", "answer": "지우개", "meaning": "연필로 쓴 글씨를 지우는 물건이에요.", "sound": "이레이서", "example": {"text": "Is this your eraser?", "meaning": "이것은 네 지우개야?"}, "tags": ["물건"]},
+    {"id": "en-u4-w-ruler", "type": "word", "question": "ruler", "answer": "자 (길이를 재는 물건)", "meaning": "길이를 재거나 반듯한 줄을 그을 때 써요.", "sound": "룰러", "example": {"text": "My ruler is long.", "meaning": "내 자는 길어요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-bag", "type": "word", "question": "bag", "answer": "가방", "meaning": "책과 물건을 넣어 다니는 물건이에요.", "sound": "백", "example": {"text": "My bag is blue.", "meaning": "내 가방은 파란색이에요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-desk", "type": "word", "question": "desk", "answer": "책상", "meaning": "앉아서 공부할 때 쓰는 가구예요.", "sound": "데스크", "example": {"text": "The book is on the desk.", "meaning": "그 책은 책상 위에 있어요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-chair", "type": "word", "question": "chair", "answer": "의자", "meaning": "앉을 때 쓰는 가구예요.", "sound": "체어", "example": {"text": "Sit on the chair.", "meaning": "의자에 앉으세요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-door", "type": "word", "question": "door", "answer": "문", "meaning": "방에 들어가고 나갈 때 여는 곳이에요.", "sound": "도어", "example": {"text": "Close the door, please.", "meaning": "문을 닫아 주세요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-window", "type": "word", "question": "window", "answer": "창문", "meaning": "바깥을 보고 바람이 들어오게 하는 곳이에요.", "sound": "윈도우", "example": {"text": "Open the window, please.", "meaning": "창문을 열어 주세요."}, "tags": ["물건"]},
+    {"id": "en-u4-w-read", "type": "word", "question": "read", "answer": "읽다", "meaning": "책이나 글을 보는 거예요.", "sound": "리드", "example": {"text": "I read a book.", "meaning": "나는 책을 읽어요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-write", "type": "word", "question": "write", "answer": "쓰다 (글씨)", "meaning": "연필로 글씨를 적는 거예요. 맨 앞의 w는 소리가 나지 않아요.", "sound": "라이트", "example": {"text": "Write your name.", "meaning": "이름을 쓰세요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-study", "type": "word", "question": "study", "answer": "공부하다", "meaning": "새로운 것을 배우고 익히는 거예요.", "sound": "스터디", "example": {"text": "I study English.", "meaning": "나는 영어를 공부해요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-sing", "type": "word", "question": "sing", "answer": "노래하다", "meaning": "목소리로 노래를 부르는 거예요.", "sound": "싱", "example": {"text": "We sing a song.", "meaning": "우리는 노래를 불러요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-draw", "type": "word", "question": "draw", "answer": "그리다", "meaning": "연필이나 크레용으로 그림을 그리는 거예요.", "sound": "드로", "example": {"text": "I draw a cat.", "meaning": "나는 고양이를 그려요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-listen", "type": "word", "question": "listen", "answer": "듣다", "meaning": "귀를 기울여 소리를 듣는 거예요. 가운데 t는 소리가 나지 않아요.", "sound": "리슨", "example": {"text": "Listen to the music.", "meaning": "음악을 들어 보세요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-speak", "type": "word", "question": "speak", "answer": "말하다", "meaning": "입으로 말을 하는 거예요.", "sound": "스피크", "example": {"text": "I can speak English.", "meaning": "나는 영어를 말할 수 있어요."}, "tags": ["움직임"]},
+    {"id": "en-u4-w-open", "type": "word", "question": "open", "answer": "열다", "meaning": "닫힌 문이나 책을 여는 거예요.", "sound": "오우픈", "example": {"text": "Open your book.", "meaning": "책을 펴세요."}, "tags": ["움직임"]},
+    {"id": "en-u4-s-01", "type": "sentence", "question": "창문을 열어 주세요.", "answer": "Open the window, please.", "meaning": "부탁할 때 please를 붙이면 더 예의 바른 말이 돼요.", "example": {"text": "Open the window, please.", "meaning": "창문을 열어 주세요."}, "blank": {"answer": "window", "wrong": ["door", "book", "bag"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-02", "type": "sentence", "question": "앉아 주세요.", "answer": "Sit down, please.", "meaning": "앉으라고 부탁하는 말이에요.", "example": {"text": "Sit down, please.", "meaning": "앉아 주세요."}, "blank": {"answer": "Sit", "wrong": ["Look", "Draw", "Run"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-03", "type": "sentence", "question": "이 책을 읽어도 돼요?", "answer": "Can I read this book?", "meaning": "해도 되는지 물을 때 Can I를 써요.", "example": {"text": "Can I read this book?", "meaning": "이 책을 읽어도 돼요?"}, "blank": {"answer": "read", "wrong": ["write", "open", "draw"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-04", "type": "sentence", "question": "내 연필은 어디에 있어요?", "answer": "Where is my pencil?", "meaning": "물건이 어디 있는지 물을 때 Where is를 써요.", "example": {"text": "Where is my pencil?", "meaning": "내 연필은 어디에 있어요?"}, "blank": {"answer": "pencil", "wrong": ["eraser", "ruler", "bag"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-05", "type": "sentence", "question": "그것은 책상 위에 있어요.", "answer": "It is on the desk.", "meaning": "on은 '~ 위에'라는 뜻이에요.", "example": {"text": "It is on the desk.", "meaning": "그것은 책상 위에 있어요."}, "blank": {"answer": "on", "wrong": ["under", "in", "to"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-06", "type": "sentence", "question": "나는 고양이를 그릴 수 있어요.", "answer": "I can draw a cat.", "meaning": "할 수 있는 것을 말할 때 I can을 써요.", "example": {"text": "I can draw a cat.", "meaning": "나는 고양이를 그릴 수 있어요."}, "blank": {"answer": "draw", "wrong": ["read", "sing", "eat"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-07", "type": "sentence", "question": "학교에 가자.", "answer": "Let's go to school.", "meaning": "함께 가자고 말할 때 Let's go를 써요.", "example": {"text": "Let's go to school.", "meaning": "학교에 가자."}, "blank": {"answer": "school", "wrong": ["bed", "work", "Korea"]}, "tags": ["회화", "즐거운 학교"]},
+    {"id": "en-u4-s-08", "type": "sentence", "question": "들어가도 돼요?", "answer": "May I come in?", "meaning": "교실이나 방에 들어가기 전에 예의 바르게 묻는 말이에요.", "example": {"text": "May I come in?", "meaning": "들어가도 돼요?"}, "blank": {"answer": "come", "wrong": ["look", "sit", "eat"]}, "tags": ["회화", "즐거운 학교"]}
+  ]
+}
