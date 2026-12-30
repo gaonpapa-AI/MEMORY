@@ -170,6 +170,9 @@ export function choicesFor(item, pool, field = 'answer', n = 4, rnd = Math.rando
   return shuffle([item[field], ...out], rnd);
 }
 
+/** 학년 번호를 부르는 말로. 7~9는 중학교, 10~12는 고등학교 */
+export const gradeName = g => g > 9 ? `고${g - 9}` : g > 6 ? `중${g - 6}` : `${g}학년`;
+
 /** 지금 고른 수준과 그 수준의 단원. 수준이 없는 과목은 모든 단원을 쓴다. */
 export const levelOf = (subject, settings) => { const l = subject.levels || []; return l.find(x => x.id === settings.levels?.[subject.id]) || l.find(x => x.id === subject.defaultLevel) || l[0] || null; };
 export function unitsOf(subject, settings) { const l = levelOf(subject, settings); return l ? subject.units.filter(u => l.grades.includes(u.grade)) : subject.units; }

@@ -7,7 +7,7 @@
     "title": "자연과 지구"
   },
   "items": [
-    {"id": "en-u8-w-weather", "type": "word", "question": "weather", "answer": "날씨", "meaning": "비, 바람, 더위처럼 그날 하늘의 상태를 말해요.", "sound": "", "example": {"text": "The weather is nice today.", "meaning": "오늘은 날씨가 좋아요."}, "tags": ["날씨"]},
+    {"id": "en-u8-w-weather", "type": "word", "question": "weather", "answer": "날씨", "meaning": "비, 바람, 더위처럼 그날 하늘의 상태를 말해요.", "sound": "", "example": {"text": "The weather is nice today.", "meaning": "오늘은 날씨가 좋아요."}, "tags": ["날씨"], "avoid": ["climate"]},
     {"id": "en-u8-w-temperature", "type": "word", "question": "temperature", "answer": "온도", "meaning": "얼마나 덥고 추운지를 숫자로 나타낸 거예요.", "sound": "템퍼러처", "example": {"text": "The temperature is very low today.", "meaning": "오늘은 온도가 아주 낮아요."}, "tags": ["날씨"]},
     {"id": "en-u8-w-season", "type": "word", "question": "season", "answer": "계절", "meaning": "봄, 여름, 가을, 겨울을 말해요.", "sound": "시즌", "example": {"text": "What is your favorite season?", "meaning": "가장 좋아하는 계절은 무엇이에요?"}, "tags": ["계절"]},
     {"id": "en-u8-w-spring", "type": "word", "question": "spring", "answer": "봄", "meaning": "겨울이 지나고 꽃이 피는 계절이에요.", "sound": "스프링", "example": {"text": "Flowers bloom in spring.", "meaning": "봄에는 꽃이 피어요."}, "tags": ["계절"]},

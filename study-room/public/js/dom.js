@@ -47,3 +47,13 @@ export function dialog(title, body, buttons) {
     document.body.append(wrap); addEventListener('keydown', esc); box.querySelector('button').focus();
   });
 }
+
+/** 수준 고르기 드롭다운. 초등학교·중학교처럼 group이 같은 것끼리 묶어 보여 준다. */
+export function levelPicker(subject, current, onpick) {
+  const groups = new Map();
+  for (const l of subject.levels) groups.set(l.group || '', [...(groups.get(l.group || '') || []), l]);
+  const el = h('select.level', { 'aria-label': `${subject.name} 수준`, onchange: () => onpick(el.value) },
+    [...groups].flatMap(([g, list]) => { const o = list.map(l => h('option', { value: l.id }, l.name)); return g ? [h('optgroup', { label: g }, o)] : o; }));
+  el.value = current;
+  return el;
+}

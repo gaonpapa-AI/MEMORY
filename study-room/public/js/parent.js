@@ -1,4 +1,4 @@
-import { h, icon, btn, dialog } from './dom.js';
+import { h, icon, btn, dialog, levelPicker } from './dom.js';
 import * as core from './core.js';
 import { store, saveSettings, sync, post, local, uid, importEvents, pendingCount } from './store.js';
 import { sha256 } from './sha256.js';
@@ -93,7 +93,7 @@ function dashboard(root, subjects, back) {
   const drawSettings = () => {
     const step = (name, key, min, max, by, unit) => h('div.setrow', null, h('span', null, name), h('div.stepper', null, h('button', { type: 'button', 'aria-label': `${name} 줄이기`, disabled: store.settings[key] <= min, onclick: () => set(key, -by) }, '−'), h('b', null, `${store.settings[key]}${unit}`), h('button', { type: 'button', 'aria-label': `${name} 늘리기`, disabled: store.settings[key] >= max, onclick: () => set(key, by) }, '+')));
     const set = (key, d) => { saveSettings({ [key]: store.settings[key] + d }); drawSettings(); drawStats(); };
-    const level = s => h('div.setrow', null, h('span', null, `${s.name} 수준`, h('small', null, '바꿔도 기록과 복습할 문제는 그대로 남아요.')), h('div.seg', { role: 'group', 'aria-label': `${s.name} 수준` }, s.levels.map(l => h('button', { type: 'button', 'aria-pressed': String(core.levelOf(s, store.settings).id === l.id), onclick: () => { saveSettings({ levels: { ...store.settings.levels, [s.id]: l.id } }); drawSettings(); } }, l.name, h('small', null, l.desc)))));
+    const level = s => h('div.setrow', null, h('span', null, `${s.name} 수준`, h('small', null, '바꿔도 기록과 복습할 문제는 그대로 남아요.')), levelPicker(s, core.levelOf(s, store.settings).id, id => { saveSettings({ levels: { ...store.settings.levels, [s.id]: id } }); drawSettings(); }));
     const file = h('input', { type: 'file', accept: '.json,application/json', class: 'hidden', onchange: async () => {
       try { const d = JSON.parse(await file.files[0].text()); if (d.app !== 'study-room' || !Array.isArray(d.events)) throw 0; const n = await importEvents(d.events); await sync(); drawStats(); drawBrief(); await dialog('불러왔어요', `새 기록 ${n}개를 더했어요. 이미 있던 기록은 그대로예요.`, [['확인', 1, 'navy']]); }
       catch { await dialog('불러오지 못했어요', '이 앱에서 만든 백업 파일인지 확인해 주세요.', [['확인', 1, 'navy']]); }

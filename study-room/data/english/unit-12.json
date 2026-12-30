@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 7,
+  "unit": {
+    "id": "en-u12",
+    "order": 12,
+    "title": "건강과 음식"
+  },
+  "items": [
+    {"id": "en-u12-w-health", "type": "word", "question": "health", "answer": "건강", "meaning": "몸과 마음이 튼튼한 상태예요.", "sound": "", "example": {"text": "Fruit is good for your health.", "meaning": "과일은 건강에 좋아요."}, "tags": ["건강"]},
+    {"id": "en-u12-w-medicine", "type": "word", "question": "medicine", "answer": "약", "meaning": "아플 때 병을 낫게 하려고 먹거나 바르는 것이에요.", "sound": "메더신", "example": {"text": "Take this medicine after lunch.", "meaning": "점심을 먹고 이 약을 드세요."}, "tags": ["건강"]},
+    {"id": "en-u12-w-fever", "type": "word", "question": "fever", "answer": "열 (몸의)", "meaning": "아파서 몸이 뜨거워진 상태예요.", "sound": "피버", "example": {"text": "He has a high fever.", "meaning": "그는 열이 높아요."}, "tags": ["아픔"]},
+    {"id": "en-u12-w-cough", "type": "word", "question": "cough", "answer": "기침하다", "meaning": "목에서 콜록콜록 소리를 내는 거예요. gh는 f처럼 소리 나요.", "sound": "코프", "example": {"text": "She coughed all night.", "meaning": "그녀는 밤새 기침했어요."}, "tags": ["아픔"]},
+    {"id": "en-u12-w-headache", "type": "word", "question": "headache", "answer": "두통", "meaning": "머리가 아픈 것이에요. ch는 k처럼 소리 나요.", "sound": "헤데이크", "example": {"text": "I have a headache today.", "meaning": "나는 오늘 두통이 있어요."}, "tags": ["아픔"]},
+    {"id": "en-u12-w-muscle", "type": "word", "question": "muscle", "answer": "근육", "meaning": "몸을 움직이게 하는 살이에요. c는 소리가 나지 않아요.", "sound": "머슬", "example": {"text": "Swimming makes your muscles strong.", "meaning": "수영은 근육을 튼튼하게 해요."}, "tags": ["건강"]},
+    {"id": "en-u12-w-balance", "type": "word", "question": "balance", "answer": "균형", "meaning": "어느 쪽으로도 기울지 않은 상태예요.", "sound": "밸런스", "example": {"text": "He lost his balance and fell.", "meaning": "그는 균형을 잃고 넘어졌어요."}, "tags": ["건강"]},
+    {"id": "en-u12-w-vegetable", "type": "word", "question": "vegetable", "answer": "채소", "meaning": "당근이나 배추처럼 밭에서 길러 먹는 식물이에요.", "sound": "베지터블", "example": {"text": "Eat more fresh vegetables.", "meaning": "신선한 채소를 더 많이 드세요."}, "tags": ["음식"]},
+    {"id": "en-u12-w-ingredient", "type": "word", "question": "ingredient", "answer": "재료 (음식)", "meaning": "음식을 만들 때 들어가는 것이에요.", "sound": "인그리디언트", "example": {"text": "Mix all the ingredients in a bowl.", "meaning": "모든 재료를 그릇에 넣고 섞으세요."}, "tags": ["요리"]},
+    {"id": "en-u12-w-recipe", "type": "word", "question": "recipe", "answer": "요리법", "meaning": "음식을 만드는 방법을 적은 것이에요. 끝의 e도 소리 나요.", "sound": "레서피", "example": {"text": "This is my grandmother's recipe.", "meaning": "이것은 우리 할머니의 요리법이에요."}, "tags": ["요리"]},
+    {"id": "en-u12-w-delicious", "type": "word", "question": "delicious", "answer": "맛있는", "meaning": "음식의 맛이 아주 좋을 때 써요.", "sound": "딜리셔스", "example": {"text": "The soup smells delicious.", "meaning": "그 수프는 맛있는 냄새가 나요."}, "tags": ["맛"]},
+    {"id": "en-u12-w-spicy", "type": "word", "question": "spicy", "answer": "매운", "meaning": "고추처럼 혀가 얼얼한 맛이 날 때 써요.", "sound": "스파이시", "example": {"text": "Kimchi is a little spicy.", "meaning": "김치는 조금 매워요."}, "tags": ["맛"]},
+    {"id": "en-u12-w-fresh", "type": "word", "question": "fresh", "answer": "신선한", "meaning": "만들거나 딴 지 얼마 안 되었을 때 써요.", "sound": "프레시", "example": {"text": "I bought some fresh fish.", "meaning": "나는 신선한 생선을 샀어요."}, "tags": ["맛"]},
+    {"id": "en-u12-w-breathe", "type": "word", "question": "breathe", "answer": "숨 쉬다", "meaning": "공기를 들이마시고 내쉬는 거예요. 끝의 e가 없는 breath는 '숨'이에요.", "sound": "", "example": {"text": "Breathe deeply and relax.", "meaning": "깊게 숨 쉬고 긴장을 푸세요."}, "tags": ["건강"]},
+    {"id": "en-u12-w-avoid", "type": "word", "question": "avoid", "answer": "피하다", "meaning": "나쁜 것을 가까이하지 않는 거예요.", "sound": "어보이드", "example": {"text": "Avoid eating too much sugar.", "meaning": "설탕을 너무 많이 먹는 것을 피하세요."}, "tags": ["행동"], "avoid": ["prevent"]},
+    {"id": "en-u12-w-prevent", "type": "word", "question": "prevent", "answer": "예방하다", "meaning": "나쁜 일이 생기지 않게 미리 막는 거예요.", "sound": "프리벤트", "example": {"text": "Washing your hands prevents colds.", "meaning": "손 씻기는 감기를 예방해요."}, "tags": ["행동"], "avoid": ["avoid"]},
+    {"id": "en-u12-w-disease", "type": "word", "question": "disease", "answer": "질병", "meaning": "몸에 생기는 병이에요.", "sound": "디지즈", "example": {"text": "Doctors fight against disease.", "meaning": "의사들은 질병과 싸워요."}, "tags": ["아픔"]},
+    {"id": "en-u12-w-regular", "type": "word", "question": "regular", "answer": "규칙적인", "meaning": "일정한 간격으로 되풀이될 때 써요.", "sound": "레귤러", "example": {"text": "Regular exercise is important.", "meaning": "규칙적인 운동은 중요해요."}, "tags": ["건강"]},
+    {"id": "en-u12-w-recover", "type": "word", "question": "recover", "answer": "회복하다", "meaning": "아팠다가 다시 건강해지는 거예요.", "sound": "리커버", "example": {"text": "She recovered from her cold.", "meaning": "그녀는 감기에서 회복했어요."}, "tags": ["아픔"]},
+    {"id": "en-u12-w-chew", "type": "word", "question": "chew", "answer": "씹다", "meaning": "음식을 이로 잘게 부수는 거예요.", "sound": "추", "example": {"text": "Chew your food slowly.", "meaning": "음식을 천천히 씹으세요."}, "tags": ["행동"]},
+    {"id": "en-u12-s-01", "type": "sentence", "question": "물을 더 많이 마셔야 해요.", "answer": "You should drink more water.", "meaning": "조언할 때 should를 써요.", "example": {"text": "You should drink more water.", "meaning": "물을 더 많이 마셔야 해요."}, "blank": {"answer": "water", "wrong": ["milk", "juice", "tea"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-02", "type": "sentence", "question": "오늘 무슨 일이 있어요?", "answer": "What is the matter today?", "meaning": "상대방이 아프거나 힘들어 보일 때 묻는 말이에요.", "example": {"text": "What is the matter today?", "meaning": "오늘 무슨 일이 있어요?"}, "blank": {"answer": "matter", "wrong": ["answer", "name", "reason"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-03", "type": "sentence", "question": "나는 목이 아파요.", "answer": "I have a sore throat.", "meaning": "sore throat는 '아픈 목'이라는 뜻이에요.", "example": {"text": "I have a sore throat.", "meaning": "나는 목이 아파요."}, "blank": {"answer": "throat", "wrong": ["arm", "back", "foot"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-04", "type": "sentence", "question": "이 수프는 너무 뜨거워서 먹을 수 없어요.", "answer": "This soup is too hot to eat.", "meaning": "too ~ to는 '너무 ~해서 ~할 수 없다'예요.", "example": {"text": "This soup is too hot to eat.", "meaning": "이 수프는 너무 뜨거워서 먹을 수 없어요."}, "blank": {"answer": "hot", "wrong": ["cold", "salty", "spicy"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-05", "type": "sentence", "question": "잠깐 산책하는 게 어때요?", "answer": "How about taking a short walk?", "meaning": "제안할 때 How about 뒤에 -ing를 써요.", "example": {"text": "How about taking a short walk?", "meaning": "잠깐 산책하는 게 어때요?"}, "blank": {"answer": "walk", "wrong": ["test", "trip", "bath"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-06", "type": "sentence", "question": "그는 패스트푸드 먹는 것을 그만두었어요.", "answer": "He stopped eating fast food.", "meaning": "stop 뒤에 -ing를 쓰면 '~하던 것을 그만두다'예요.", "example": {"text": "He stopped eating fast food.", "meaning": "그는 패스트푸드 먹는 것을 그만두었어요."}, "blank": {"answer": "stopped", "wrong": ["started", "enjoyed", "loved"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-07", "type": "sentence", "question": "아침을 먹는 것은 힘을 줘요.", "answer": "Eating breakfast gives you energy.", "meaning": "문장 맨 앞의 Eating은 '먹는 것'이라는 뜻이에요.", "example": {"text": "Eating breakfast gives you energy.", "meaning": "아침을 먹는 것은 힘을 줘요."}, "blank": {"answer": "breakfast", "wrong": ["lunch", "dinner", "dessert"]}, "tags": ["회화", "건강과 음식"]},
+    {"id": "en-u12-s-08", "type": "sentence", "question": "나는 어제보다 훨씬 나아졌어요.", "answer": "I feel much better than yesterday.", "meaning": "much better는 '훨씬 더 좋은'이라는 뜻이에요.", "example": {"text": "I feel much better than yesterday.", "meaning": "나는 어제보다 훨씬 나아졌어요."}, "blank": {"answer": "better", "wrong": ["worse", "older", "colder"]}, "tags": ["회화", "건강과 음식"]}
+  ]
+}

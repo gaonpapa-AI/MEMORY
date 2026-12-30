@@ -5,8 +5,11 @@
   "speechLang": "en-US",
   "itemName": "단어",
   "levels": [
-    { "id": "basic", "name": "기본", "desc": "3~4학년", "grades": [3, 4] },
-    { "id": "hard", "name": "도전", "desc": "5~6학년", "grades": [5, 6] }
+    { "id": "basic", "group": "초등학교", "name": "초등 3~4학년", "grades": [3, 4] },
+    { "id": "hard", "group": "초등학교", "name": "초등 5~6학년", "grades": [5, 6] },
+    { "id": "middle1", "group": "중학교", "name": "중학교 1학년", "grades": [7] },
+    { "id": "middle2", "group": "중학교", "name": "중학교 2학년", "grades": [8] },
+    { "id": "middle3", "group": "중학교", "name": "중학교 3학년", "grades": [9] }
   ],
   "defaultLevel": "hard",
   "modes": [
