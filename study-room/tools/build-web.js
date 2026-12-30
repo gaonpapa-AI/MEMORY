@@ -12,7 +12,7 @@ const edit = (from, to, pairs = []) => {
 };
 edit('public/index.html', 'index.html', [
   ['<link rel="manifest" href="/manifest.json">\n', ''], ['"/', '"'],
-  ['<title>나만의 공부방</title>', '<title>나만의 공부방</title>\n<meta name="claude:search" content="초등학교 3~4학년을 위한 영어 학습 앱. 단어 카드, 듣기 퀴즈, 문장 만들기, 따라 말하기로 매일 공부하고, 틀린 문제는 1일, 3일, 7일 뒤 다시 나온다. 별과 뱃지, PIN으로 잠그는 부모 모드가 있다. 미색 바탕에 남색 단추. Kids English flashcards, quiz and spaced repetition.">'],
+  ['<title>나만의 공부방</title>', '<title>나만의 공부방</title>\n<meta name="claude:search" content="초등학교 3~6학년을 위한 영어 학습 앱. 단어 카드, 듣기 퀴즈, 문장 만들기, 따라 말하기로 매일 공부하고, 틀린 문제는 1일, 3일, 7일 뒤 다시 나온다. 3~4학년과 5~6학년 수준을 고를 수 있다. 별과 뱃지, PIN으로 잠그는 부모 모드가 있다. 미색 바탕에 남색 단추. Kids English flashcards, quiz and spaced repetition.">'],
   ['<script type="module" src="js/app.js">', '<script type="module" src="js/web.js"></script>\n<script type="module" src="js/app.js">'],
 ]);
 edit('public/css/app.css', 'css/app.css', [['url(/fonts/', 'url(../fonts/']]);

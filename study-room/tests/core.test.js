@@ -41,10 +41,11 @@ test('별은 하루에 종류마다 하나', () => {
   assert.deepEqual(c.newStars(e, st, '2026-01-01'), ['cards']);
   e.push({ ...ev('2026-01-01', 'cards', 'star'), id: 'star-2026-01-01-cards' }); assert.deepEqual(c.newStars(e, st, '2026-01-01'), []);
 });
-test('영어 자료: 단어 100, 문장 40, 단원 5, 보기 겹침 없음', () => {
+test('영어 자료: 단어 200, 문장 80, 단원 10, 보기 겹침 없음', () => {
   const r = loadContent(new URL('../data', import.meta.url).pathname.replace(/^\/([A-Z]:)/, '$1')); assert.deepEqual(r.problems, []);
   const en = r.subjects.find(s => s.id === 'english'), items = en.units.flatMap(u => u.items);
-  assert.equal(en.units.length, 5); assert.equal(items.filter(i => i.type === 'word').length, 100); assert.equal(items.filter(i => i.type === 'sentence').length, 40);
+  assert.equal(en.units.length, 10); assert.equal(items.filter(i => i.type === 'word').length, 200); assert.equal(items.filter(i => i.type === 'sentence').length, 80);
+  assert.deepEqual(c.unitsOf(en, c.DEFAULT_SETTINGS).map(u => u.grade), [5, 5, 6, 6, 6]); assert.equal(c.unitsOf(en, { levels: { english: 'basic' } }).length, 5); assert.equal(c.unitsOf({ units: en.units }, {}).length, 10);
   for (const i of items.filter(x => x.type === 'word')) for (const f of ['question', 'answer']) for (let k = 0; k < 5; k++) {
     const o = c.choicesFor(i, items, f); assert.equal(new Set(o).size, 4); assert.ok(o.includes(i[f]));
     if (i.question === 'hair') assert.ok(!o.includes('head'));

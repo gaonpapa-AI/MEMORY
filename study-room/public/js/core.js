@@ -3,7 +3,7 @@
 
 export const REVIEW_DAYS = [1, 3, 7];      // 틀린 뒤 1일 → 3일 → 7일 뒤에 다시
 export const QUIZ_GOAL = 10;               // 퀴즈 1세트
-export const DEFAULT_SETTINGS = { goalMinutes: 10, wordGoal: 10, mic: false, pin: null, updatedAt: 0 };
+export const DEFAULT_SETTINGS = { goalMinutes: 10, wordGoal: 10, mic: false, levels: {}, pin: null, updatedAt: 0 };
 export const STEP_CAP_MS = 90_000;         // 한 문제를 오래 켜 둬도 최대 90초만 학습 시간으로 센다
 
 const pad = n => String(n).padStart(2, '0');
@@ -169,6 +169,10 @@ export function choicesFor(item, pool, field = 'answer', n = 4, rnd = Math.rando
   }
   return shuffle([item[field], ...out], rnd);
 }
+
+/** 지금 고른 수준과 그 수준의 단원. 수준이 없는 과목은 모든 단원을 쓴다. */
+export const levelOf = (subject, settings) => { const l = subject.levels || []; return l.find(x => x.id === settings.levels?.[subject.id]) || l.find(x => x.id === subject.defaultLevel) || l[0] || null; };
+export function unitsOf(subject, settings) { const l = levelOf(subject, settings); return l ? subject.units.filter(u => l.grades.includes(u.grade)) : subject.units; }
 
 export const piecesOf = item => item.pieces || item.answer.split(/\s+/);
 

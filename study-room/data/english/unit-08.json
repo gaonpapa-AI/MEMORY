@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 6,
+  "unit": {
+    "id": "en-u8",
+    "order": 8,
+    "title": "자연과 지구"
+  },
+  "items": [
+    {"id": "en-u8-w-weather", "type": "word", "question": "weather", "answer": "날씨", "meaning": "비, 바람, 더위처럼 그날 하늘의 상태를 말해요.", "sound": "", "example": {"text": "The weather is nice today.", "meaning": "오늘은 날씨가 좋아요."}, "tags": ["날씨"]},
+    {"id": "en-u8-w-temperature", "type": "word", "question": "temperature", "answer": "온도", "meaning": "얼마나 덥고 추운지를 숫자로 나타낸 거예요.", "sound": "템퍼러처", "example": {"text": "The temperature is very low today.", "meaning": "오늘은 온도가 아주 낮아요."}, "tags": ["날씨"]},
+    {"id": "en-u8-w-season", "type": "word", "question": "season", "answer": "계절", "meaning": "봄, 여름, 가을, 겨울을 말해요.", "sound": "시즌", "example": {"text": "What is your favorite season?", "meaning": "가장 좋아하는 계절은 무엇이에요?"}, "tags": ["계절"]},
+    {"id": "en-u8-w-spring", "type": "word", "question": "spring", "answer": "봄", "meaning": "겨울이 지나고 꽃이 피는 계절이에요.", "sound": "스프링", "example": {"text": "Flowers bloom in spring.", "meaning": "봄에는 꽃이 피어요."}, "tags": ["계절"]},
+    {"id": "en-u8-w-summer", "type": "word", "question": "summer", "answer": "여름", "meaning": "일 년 중 가장 더운 계절이에요.", "sound": "서머", "example": {"text": "We swim in the sea in summer.", "meaning": "우리는 여름에 바다에서 수영해요."}, "tags": ["계절"]},
+    {"id": "en-u8-w-winter", "type": "word", "question": "winter", "answer": "겨울", "meaning": "일 년 중 가장 추운 계절이에요.", "sound": "윈터", "example": {"text": "It snows a lot in winter.", "meaning": "겨울에는 눈이 많이 와요."}, "tags": ["계절"]},
+    {"id": "en-u8-w-earth", "type": "word", "question": "earth", "answer": "지구", "meaning": "우리가 살고 있는 별이에요.", "sound": "", "example": {"text": "The earth goes around the sun.", "meaning": "지구는 태양 둘레를 돌아요."}, "tags": ["우주"]},
+    {"id": "en-u8-w-planet", "type": "word", "question": "planet", "answer": "행성", "meaning": "태양 같은 별의 둘레를 도는 큰 천체예요. 지구도 행성이에요.", "sound": "플래닛", "example": {"text": "Mars is a red planet.", "meaning": "화성은 붉은 행성이에요."}, "tags": ["우주"]},
+    {"id": "en-u8-w-mountain", "type": "word", "question": "mountain", "answer": "산", "meaning": "땅이 아주 높이 솟은 곳이에요.", "sound": "마운틴", "example": {"text": "We climbed a high mountain.", "meaning": "우리는 높은 산에 올랐어요."}, "tags": ["자연"]},
+    {"id": "en-u8-w-river", "type": "word", "question": "river", "answer": "강", "meaning": "땅 위를 길게 흐르는 큰 물줄기예요.", "sound": "리버", "example": {"text": "The river is deep and wide.", "meaning": "그 강은 깊고 넓어요."}, "tags": ["자연"]},
+    {"id": "en-u8-w-ocean", "type": "word", "question": "ocean", "answer": "큰 바다, 대양", "meaning": "지구를 덮고 있는 아주 넓은 바다예요.", "sound": "오우션", "example": {"text": "Whales live in the ocean.", "meaning": "고래는 큰 바다에 살아요."}, "tags": ["자연"]},
+    {"id": "en-u8-w-island", "type": "word", "question": "island", "answer": "섬", "meaning": "물로 둘러싸인 땅이에요. s는 소리가 나지 않아요.", "sound": "아일런드", "example": {"text": "Jeju is a beautiful island.", "meaning": "제주는 아름다운 섬이에요."}, "tags": ["자연"]},
+    {"id": "en-u8-w-forest", "type": "word", "question": "forest", "answer": "숲", "meaning": "나무가 아주 많이 모여 있는 곳이에요.", "sound": "포리스트", "example": {"text": "Many animals live in the forest.", "meaning": "숲에는 많은 동물이 살아요."}, "tags": ["자연"]},
+    {"id": "en-u8-w-desert", "type": "word", "question": "desert", "answer": "사막", "meaning": "비가 거의 오지 않는 메마른 땅이에요.", "sound": "데저트", "example": {"text": "It is hot and dry in the desert.", "meaning": "사막은 덥고 건조해요."}, "tags": ["자연"]},
+    {"id": "en-u8-w-plant", "type": "word", "question": "plant", "answer": "식물", "meaning": "풀, 꽃, 나무처럼 땅에서 자라는 생물이에요.", "sound": "플랜트", "example": {"text": "This plant needs water.", "meaning": "이 식물은 물이 필요해요."}, "tags": ["생물"]},
+    {"id": "en-u8-w-insect", "type": "word", "question": "insect", "answer": "곤충", "meaning": "개미나 나비처럼 다리가 여섯 개인 작은 동물이에요.", "sound": "인섹트", "example": {"text": "An ant is an insect.", "meaning": "개미는 곤충이에요."}, "tags": ["생물"]},
+    {"id": "en-u8-w-energy", "type": "word", "question": "energy", "answer": "에너지", "meaning": "무엇을 움직이거나 일하게 하는 힘이에요.", "sound": "에너지", "example": {"text": "We should save energy.", "meaning": "우리는 에너지를 아껴야 해요."}, "tags": ["환경"]},
+    {"id": "en-u8-w-pollution", "type": "word", "question": "pollution", "answer": "오염", "meaning": "공기나 물, 땅이 더러워지는 거예요.", "sound": "펄루션", "example": {"text": "Air pollution is a big problem.", "meaning": "공기 오염은 큰 문제예요."}, "tags": ["환경"]},
+    {"id": "en-u8-w-protect", "type": "word", "question": "protect", "answer": "보호하다", "meaning": "다치거나 망가지지 않게 지켜 주는 거예요.", "sound": "프러텍트", "example": {"text": "We must protect the earth.", "meaning": "우리는 지구를 보호해야 해요."}, "tags": ["환경"]},
+    {"id": "en-u8-w-recycle", "type": "word", "question": "recycle", "answer": "재활용하다", "meaning": "다 쓴 물건을 다시 쓸 수 있게 만드는 거예요.", "sound": "리사이클", "example": {"text": "We recycle paper and bottles.", "meaning": "우리는 종이와 병을 재활용해요."}, "tags": ["환경"]},
+    {"id": "en-u8-s-01", "type": "sentence", "question": "가장 좋아하는 계절은 무엇이에요?", "answer": "What is your favorite season?", "meaning": "favorite은 '가장 좋아하는'이라는 뜻이에요.", "example": {"text": "What is your favorite season?", "meaning": "가장 좋아하는 계절은 무엇이에요?"}, "blank": {"answer": "season", "wrong": ["color", "animal", "subject"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-02", "type": "sentence", "question": "나는 눈 때문에 겨울을 좋아해요.", "answer": "I like winter because of snow.", "meaning": "이유를 말할 때 because of를 써요.", "example": {"text": "I like winter because of snow.", "meaning": "나는 눈 때문에 겨울을 좋아해요."}, "blank": {"answer": "winter", "wrong": ["summer", "spring", "rain"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-03", "type": "sentence", "question": "여름은 봄보다 더 더워요.", "answer": "Summer is hotter than spring.", "meaning": "둘을 견줄 때 '더 ~한'은 -er, '~보다'는 than을 써요.", "example": {"text": "Summer is hotter than spring.", "meaning": "여름은 봄보다 더 더워요."}, "blank": {"answer": "hotter", "wrong": ["colder", "taller", "smaller"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-04", "type": "sentence", "question": "우리는 지구를 구해야 해요.", "answer": "We should save the earth.", "meaning": "하면 좋은 일을 말할 때 should를 써요.", "example": {"text": "We should save the earth.", "meaning": "우리는 지구를 구해야 해요."}, "blank": {"answer": "earth", "wrong": ["insect", "desert", "winter"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-05", "type": "sentence", "question": "빈 병을 버리지 마세요.", "answer": "Don't throw away empty bottles.", "meaning": "throw away는 '버리다'라는 뜻이에요.", "example": {"text": "Don't throw away empty bottles.", "meaning": "빈 병을 버리지 마세요."}, "blank": {"answer": "bottles", "wrong": ["boxes", "cans", "bags"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-06", "type": "sentence", "question": "이번 주말에 나무를 심자.", "answer": "Let's plant trees this weekend.", "meaning": "plant는 '식물'도 되고 '심다'도 돼요.", "example": {"text": "Let's plant trees this weekend.", "meaning": "이번 주말에 나무를 심자."}, "blank": {"answer": "trees", "wrong": ["flowers", "potatoes", "carrots"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-07", "type": "sentence", "question": "저 산은 얼마나 높아요?", "answer": "How high is that mountain?", "meaning": "높이를 물을 때 How high를 써요.", "example": {"text": "How high is that mountain?", "meaning": "저 산은 얼마나 높아요?"}, "blank": {"answer": "high", "wrong": ["old", "far", "cold"]}, "tags": ["회화", "자연과 지구"]},
+    {"id": "en-u8-s-08", "type": "sentence", "question": "불을 꺼 주세요.", "answer": "Turn off the light, please.", "meaning": "turn off는 '끄다', turn on은 '켜다'예요.", "example": {"text": "Turn off the light, please.", "meaning": "불을 꺼 주세요."}, "blank": {"answer": "off", "wrong": ["on", "up", "down"]}, "tags": ["회화", "자연과 지구"]}
+  ]
+}

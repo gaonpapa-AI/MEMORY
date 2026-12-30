@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 6,
+  "unit": {
+    "id": "en-u10",
+    "order": 10,
+    "title": "배움과 미래"
+  },
+  "items": [
+    {"id": "en-u10-w-future", "type": "word", "question": "future", "answer": "미래", "meaning": "아직 오지 않은 앞으로의 시간이에요.", "sound": "퓨처", "example": {"text": "What will you do in the future?", "meaning": "미래에 무엇을 할 거예요?"}, "tags": ["시간"]},
+    {"id": "en-u10-w-scientist", "type": "word", "question": "scientist", "answer": "과학자", "meaning": "과학을 연구하는 사람이에요.", "sound": "사이언티스트", "example": {"text": "The scientist studies stars.", "meaning": "그 과학자는 별을 연구해요."}, "tags": ["직업"]},
+    {"id": "en-u10-w-engineer", "type": "word", "question": "engineer", "answer": "기술자, 엔지니어", "meaning": "기계나 다리, 건물 같은 것을 설계하고 만드는 사람이에요.", "sound": "엔지니어", "example": {"text": "My uncle is an engineer.", "meaning": "우리 삼촌은 엔지니어예요."}, "tags": ["직업"]},
+    {"id": "en-u10-w-artist", "type": "word", "question": "artist", "answer": "예술가, 화가", "meaning": "그림 같은 예술 작품을 만드는 사람이에요.", "sound": "아티스트", "example": {"text": "The artist painted a big picture.", "meaning": "그 화가는 큰 그림을 그렸어요."}, "tags": ["직업"], "avoid": ["musician"]},
+    {"id": "en-u10-w-musician", "type": "word", "question": "musician", "answer": "음악가", "meaning": "노래나 연주를 직업으로 하는 사람이에요.", "sound": "뮤지션", "example": {"text": "The musician plays the violin.", "meaning": "그 음악가는 바이올린을 연주해요."}, "tags": ["직업"], "avoid": ["artist"]},
+    {"id": "en-u10-w-nurse", "type": "word", "question": "nurse", "answer": "간호사", "meaning": "병원에서 아픈 사람을 돌보는 사람이에요.", "sound": "너스", "example": {"text": "The nurse helps sick people.", "meaning": "그 간호사는 아픈 사람들을 도와요."}, "tags": ["직업"]},
+    {"id": "en-u10-w-pilot", "type": "word", "question": "pilot", "answer": "조종사", "meaning": "비행기를 모는 사람이에요.", "sound": "파일럿", "example": {"text": "I want to be a pilot.", "meaning": "나는 조종사가 되고 싶어요."}, "tags": ["직업"]},
+    {"id": "en-u10-w-invent", "type": "word", "question": "invent", "answer": "발명하다", "meaning": "세상에 없던 물건을 처음 만드는 거예요.", "sound": "인벤트", "example": {"text": "I want to invent a new robot.", "meaning": "나는 새로운 로봇을 발명하고 싶어요."}, "tags": ["배움"], "avoid": ["discover"]},
+    {"id": "en-u10-w-discover", "type": "word", "question": "discover", "answer": "발견하다", "meaning": "이미 있지만 몰랐던 것을 처음 찾아내는 거예요.", "sound": "디스커버", "example": {"text": "They discovered a new island.", "meaning": "그들은 새로운 섬을 발견했어요."}, "tags": ["배움"], "avoid": ["invent"]},
+    {"id": "en-u10-w-explain", "type": "word", "question": "explain", "answer": "설명하다", "meaning": "다른 사람이 알기 쉽게 말해 주는 거예요.", "sound": "익스플레인", "example": {"text": "Can you explain this word?", "meaning": "이 낱말을 설명해 줄 수 있어요?"}, "tags": ["배움"]},
+    {"id": "en-u10-w-question", "type": "word", "question": "question", "answer": "질문", "meaning": "모르는 것을 물어보는 말이에요.", "sound": "퀘스천", "example": {"text": "May I ask a question?", "meaning": "질문해도 돼요?"}, "tags": ["배움"]},
+    {"id": "en-u10-w-answer", "type": "word", "question": "answer", "answer": "대답, 답", "meaning": "질문을 받고 하는 말이에요. w는 소리가 나지 않아요.", "sound": "앤서", "example": {"text": "I know the answer.", "meaning": "나는 답을 알아요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-language", "type": "word", "question": "language", "answer": "언어", "meaning": "사람들이 말하고 쓰는 말이에요. 한국어와 영어도 언어예요.", "sound": "랭귀지", "example": {"text": "She speaks three languages.", "meaning": "그녀는 세 가지 언어를 말해요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-history", "type": "word", "question": "history", "answer": "역사", "meaning": "옛날부터 지금까지 있었던 일이에요.", "sound": "히스토리", "example": {"text": "We learn Korean history at school.", "meaning": "우리는 학교에서 한국 역사를 배워요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-culture", "type": "word", "question": "culture", "answer": "문화", "meaning": "사람들이 함께 이어 온 음식, 옷, 놀이 같은 생활 모습이에요.", "sound": "컬처", "example": {"text": "I am interested in other cultures.", "meaning": "나는 다른 문화에 관심이 있어요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-experience", "type": "word", "question": "experience", "answer": "경험", "meaning": "직접 해 보거나 겪은 일이에요.", "sound": "익스피리언스", "example": {"text": "It was a great experience.", "meaning": "그것은 멋진 경험이었어요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-knowledge", "type": "word", "question": "knowledge", "answer": "지식", "meaning": "배우거나 겪어서 알게 된 것이에요. 맨 앞의 k는 소리가 나지 않아요.", "sound": "날리지", "example": {"text": "Books give us knowledge.", "meaning": "책은 우리에게 지식을 줘요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-problem", "type": "word", "question": "problem", "answer": "풀어야 할 문제", "meaning": "해결해야 하는 어려운 일이에요.", "sound": "프라블럼", "example": {"text": "We can fix this problem together.", "meaning": "우리는 이 문제를 함께 해결할 수 있어요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-solve", "type": "word", "question": "solve", "answer": "해결하다, 풀다", "meaning": "어려운 문제의 답을 찾아내는 거예요.", "sound": "살브", "example": {"text": "I solved the puzzle.", "meaning": "나는 퍼즐을 풀었어요."}, "tags": ["배움"]},
+    {"id": "en-u10-w-important", "type": "word", "question": "important", "answer": "중요한", "meaning": "꼭 필요하고 소중한 것을 말할 때 써요.", "sound": "임포턴트", "example": {"text": "Sleep is important for your health.", "meaning": "잠은 건강에 중요해요."}, "tags": ["배움"]},
+    {"id": "en-u10-s-01", "type": "sentence", "question": "무엇이 되고 싶어요?", "answer": "What do you want to be?", "meaning": "장래 희망을 물을 때 써요.", "example": {"text": "What do you want to be?", "meaning": "무엇이 되고 싶어요?"}, "blank": {"answer": "be", "wrong": ["eat", "buy", "see"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-02", "type": "sentence", "question": "나는 과학자가 되고 싶어요.", "answer": "I want to be a scientist.", "meaning": "되고 싶은 것을 말할 때 want to be를 써요.", "example": {"text": "I want to be a scientist.", "meaning": "나는 과학자가 되고 싶어요."}, "blank": {"answer": "scientist", "wrong": ["nurse", "pilot", "teacher"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-03", "type": "sentence", "question": "나는 그림을 잘 그려요.", "answer": "I am good at drawing.", "meaning": "잘하는 것을 말할 때 good at을 써요.", "example": {"text": "I am good at drawing.", "meaning": "나는 그림을 잘 그려요."}, "blank": {"answer": "drawing", "wrong": ["singing", "cooking", "swimming"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-04", "type": "sentence", "question": "질문 하나 해도 돼요?", "answer": "May I ask you a question?", "meaning": "질문하기 전에 예의 바르게 묻는 말이에요.", "example": {"text": "May I ask you a question?", "meaning": "질문 하나 해도 돼요?"}, "blank": {"answer": "question", "wrong": ["book", "letter", "song"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-05", "type": "sentence", "question": "누가 그것을 발명했는지 알아요?", "answer": "Do you know who invented it?", "meaning": "문장 안에 who를 넣어 '누가 ~했는지'를 물어요.", "example": {"text": "Do you know who invented it?", "meaning": "누가 그것을 발명했는지 알아요?"}, "blank": {"answer": "who", "wrong": ["when", "where", "why"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-06", "type": "sentence", "question": "나는 프랑스어를 배울 거예요.", "answer": "I am going to learn French.", "meaning": "앞으로 할 일을 말할 때 going to를 써요.", "example": {"text": "I am going to learn French.", "meaning": "나는 프랑스어를 배울 거예요."}, "blank": {"answer": "learn", "wrong": ["teach", "forget", "speak"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-07", "type": "sentence", "question": "그것을 나에게 설명해 줄 수 있어요?", "answer": "Can you explain it to me?", "meaning": "모르는 것을 알려 달라고 부탁할 때 써요.", "example": {"text": "Can you explain it to me?", "meaning": "그것을 나에게 설명해 줄 수 있어요?"}, "blank": {"answer": "explain", "wrong": ["show", "give", "send"]}, "tags": ["회화", "배움과 미래"]},
+    {"id": "en-u10-s-08", "type": "sentence", "question": "나는 최선을 다할 거예요.", "answer": "I will do my best.", "meaning": "do my best는 '최선을 다하다'라는 뜻이에요.", "example": {"text": "I will do my best.", "meaning": "나는 최선을 다할 거예요."}, "blank": {"answer": "best", "wrong": ["homework", "job", "hair"]}, "tags": ["회화", "배움과 미래"]}
+  ]
+}

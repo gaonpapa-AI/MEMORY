@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 5,
+  "unit": {
+    "id": "en-u6",
+    "order": 6,
+    "title": "하루와 습관"
+  },
+  "items": [
+    {"id": "en-u6-w-usually", "type": "word", "question": "usually", "answer": "보통, 대개", "meaning": "늘 그런 것은 아니지만 거의 그럴 때 써요.", "sound": "유주얼리", "example": {"text": "I usually walk to school.", "meaning": "나는 보통 학교에 걸어가요."}, "tags": ["횟수"], "avoid": ["always", "sometimes"]},
+    {"id": "en-u6-w-always", "type": "word", "question": "always", "answer": "항상", "meaning": "언제나, 한 번도 빠짐없이 그럴 때 써요.", "sound": "올웨이즈", "example": {"text": "She is always kind.", "meaning": "그녀는 항상 친절해요."}, "tags": ["횟수"]},
+    {"id": "en-u6-w-sometimes", "type": "word", "question": "sometimes", "answer": "가끔", "meaning": "자주는 아니고 어쩌다 한 번씩 그럴 때 써요.", "sound": "섬타임즈", "example": {"text": "I sometimes cook dinner.", "meaning": "나는 가끔 저녁을 요리해요."}, "tags": ["횟수"]},
+    {"id": "en-u6-w-never", "type": "word", "question": "never", "answer": "절대 ~하지 않다", "meaning": "한 번도 그러지 않을 때 써요.", "sound": "네버", "example": {"text": "He is never late.", "meaning": "그는 절대 늦지 않아요."}, "tags": ["횟수"]},
+    {"id": "en-u6-w-early", "type": "word", "question": "early", "answer": "일찍", "meaning": "정해진 때보다 앞선 시간을 말해요. late의 반대말이에요.", "sound": "얼리", "example": {"text": "I get up early.", "meaning": "나는 일찍 일어나요."}, "tags": ["시간"]},
+    {"id": "en-u6-w-late", "type": "word", "question": "late", "answer": "늦은, 늦게", "meaning": "정해진 때보다 지난 시간을 말해요. early의 반대말이에요.", "sound": "레이트", "example": {"text": "I was late for school.", "meaning": "나는 학교에 늦었어요."}, "tags": ["시간"]},
+    {"id": "en-u6-w-exercise", "type": "word", "question": "exercise", "answer": "운동하다", "meaning": "몸을 튼튼하게 하려고 움직이는 거예요.", "sound": "엑서사이즈", "example": {"text": "We exercise every morning.", "meaning": "우리는 매일 아침 운동해요."}, "tags": ["움직임"]},
+    {"id": "en-u6-w-homework", "type": "word", "question": "homework", "answer": "숙제", "meaning": "집에서 해 오는 공부예요.", "sound": "홈워크", "example": {"text": "I do my homework after dinner.", "meaning": "나는 저녁을 먹고 숙제를 해요."}, "tags": ["학교"]},
+    {"id": "en-u6-w-practice", "type": "word", "question": "practice", "answer": "연습하다", "meaning": "잘하려고 여러 번 되풀이하는 거예요.", "sound": "프랙티스", "example": {"text": "I practice the piano every day.", "meaning": "나는 매일 피아노를 연습해요."}, "tags": ["움직임"]},
+    {"id": "en-u6-w-clean", "type": "word", "question": "clean", "answer": "청소하다", "meaning": "더러운 곳을 깨끗하게 하는 거예요.", "sound": "클린", "example": {"text": "I clean my room on Sunday.", "meaning": "나는 일요일에 방을 청소해요."}, "tags": ["움직임"]},
+    {"id": "en-u6-w-finish", "type": "word", "question": "finish", "answer": "끝내다", "meaning": "하던 일을 마치는 거예요. begin의 반대말이에요.", "sound": "피니시", "example": {"text": "Let's finish our homework.", "meaning": "우리 숙제를 끝내자."}, "tags": ["움직임"]},
+    {"id": "en-u6-w-begin", "type": "word", "question": "begin", "answer": "시작하다", "meaning": "어떤 일을 처음 하는 거예요. start와 뜻이 비슷해요.", "sound": "비긴", "example": {"text": "The movie begins at seven.", "meaning": "그 영화는 일곱 시에 시작해요."}, "tags": ["움직임"]},
+    {"id": "en-u6-w-hobby", "type": "word", "question": "hobby", "answer": "취미", "meaning": "좋아해서 틈날 때마다 하는 일이에요.", "sound": "하비", "example": {"text": "My hobby is drawing.", "meaning": "내 취미는 그림 그리기예요."}, "tags": ["생활"]},
+    {"id": "en-u6-w-weekend", "type": "word", "question": "weekend", "answer": "주말", "meaning": "토요일과 일요일을 함께 부르는 말이에요.", "sound": "위켄드", "example": {"text": "What did you do last weekend?", "meaning": "지난 주말에 무엇을 했어요?"}, "tags": ["시간"]},
+    {"id": "en-u6-w-dream", "type": "word", "question": "dream", "answer": "꿈", "meaning": "잘 때 꾸는 꿈도, 앞으로 이루고 싶은 꿈도 dream이라고 해요.", "sound": "드림", "example": {"text": "I had a strange dream.", "meaning": "나는 이상한 꿈을 꿨어요."}, "tags": ["생활"]},
+    {"id": "en-u6-w-remember", "type": "word", "question": "remember", "answer": "기억하다", "meaning": "머릿속에 잊지 않고 담아 두는 거예요.", "sound": "리멤버", "example": {"text": "I remember your name.", "meaning": "나는 네 이름을 기억해."}, "tags": ["생각"]},
+    {"id": "en-u6-w-forget", "type": "word", "question": "forget", "answer": "잊다", "meaning": "기억했던 것이 생각나지 않는 거예요. remember의 반대말이에요.", "sound": "퍼겟", "example": {"text": "Don't forget your umbrella.", "meaning": "우산을 잊지 마세요."}, "tags": ["생각"]},
+    {"id": "en-u6-w-busy", "type": "word", "question": "busy", "answer": "바쁜", "meaning": "할 일이 많아서 쉴 틈이 없을 때 써요.", "sound": "비지", "example": {"text": "My mother is very busy.", "meaning": "우리 어머니는 아주 바빠요."}, "tags": ["생활"]},
+    {"id": "en-u6-w-diary", "type": "word", "question": "diary", "answer": "일기", "meaning": "하루 동안 있었던 일을 적은 글이에요.", "sound": "다이어리", "example": {"text": "I write in my diary every night.", "meaning": "나는 매일 밤 일기를 써요."}, "tags": ["생활"]},
+    {"id": "en-u6-w-habit", "type": "word", "question": "habit", "answer": "습관", "meaning": "자주 되풀이해서 몸에 익은 행동이에요.", "sound": "해빗", "example": {"text": "Reading every day is a good habit.", "meaning": "매일 책을 읽는 것은 좋은 습관이에요."}, "tags": ["생활"]},
+    {"id": "en-u6-s-01", "type": "sentence", "question": "몇 시에 일어나요?", "answer": "What time do you get up?", "meaning": "일어나는 시각을 물을 때 써요. get up은 '일어나다'예요.", "example": {"text": "What time do you get up?", "meaning": "몇 시에 일어나요?"}, "blank": {"answer": "time", "wrong": ["color", "day", "food"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-02", "type": "sentence", "question": "나는 보통 일곱 시에 일어나요.", "answer": "I usually get up at seven.", "meaning": "몇 시에 하는지 말할 때 시각 앞에 at을 써요.", "example": {"text": "I usually get up at seven.", "meaning": "나는 보통 일곱 시에 일어나요."}, "blank": {"answer": "usually", "wrong": ["never", "sometimes", "late"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-03", "type": "sentence", "question": "얼마나 자주 운동해요?", "answer": "How often do you exercise?", "meaning": "횟수를 물을 때 How often을 써요.", "example": {"text": "How often do you exercise?", "meaning": "얼마나 자주 운동해요?"}, "blank": {"answer": "often", "wrong": ["old", "many", "tall"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-04", "type": "sentence", "question": "나는 일주일에 세 번 운동해요.", "answer": "I exercise three times a week.", "meaning": "three times는 '세 번', a week는 '일주일에'라는 뜻이에요.", "example": {"text": "I exercise three times a week.", "meaning": "나는 일주일에 세 번 운동해요."}, "blank": {"answer": "three", "wrong": ["two", "four", "five"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-05", "type": "sentence", "question": "주말마다 무엇을 해요?", "answer": "What do you do on weekends?", "meaning": "주말에 늘 하는 일을 물을 때 써요.", "example": {"text": "What do you do on weekends?", "meaning": "주말마다 무엇을 해요?"}, "blank": {"answer": "weekends", "wrong": ["Mondays", "mornings", "birthdays"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-06", "type": "sentence", "question": "나는 숙제를 끝내야 해요.", "answer": "I have to finish my homework.", "meaning": "꼭 해야 하는 일을 말할 때 have to를 써요.", "example": {"text": "I have to finish my homework.", "meaning": "나는 숙제를 끝내야 해요."}, "blank": {"answer": "finish", "wrong": ["forget", "begin", "show"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-07", "type": "sentence", "question": "그녀는 절대 학교에 늦지 않아요.", "answer": "She is never late for school.", "meaning": "be late for는 '~에 늦다'라는 뜻이에요.", "example": {"text": "She is never late for school.", "meaning": "그녀는 절대 학교에 늦지 않아요."}, "blank": {"answer": "never", "wrong": ["always", "sometimes", "usually"]}, "tags": ["회화", "하루와 습관"]},
+    {"id": "en-u6-s-08", "type": "sentence", "question": "이 닦는 것을 잊지 마세요.", "answer": "Don't forget to brush your teeth.", "meaning": "잊지 말라고 말할 때 Don't forget to를 써요.", "example": {"text": "Don't forget to brush your teeth.", "meaning": "이 닦는 것을 잊지 마세요."}, "blank": {"answer": "forget", "wrong": ["remember", "begin", "try"]}, "tags": ["회화", "하루와 습관"]}
+  ]
+}

@@ -34,7 +34,7 @@ const reviewStep = item => { const m = state.subjects.find(s => s.id === item.su
 
 /** 오늘 학습: 복습 → 카드 → 퀴즈 → 문장 → 말하기 */
 function todaySteps(s) {
-  const map = allItems(), items = s.units.flatMap(u => u.items), t = core.today(store.events, store.settings, day());
+  const map = allItems(), items = core.unitsOf(s, store.settings).flatMap(u => u.items), t = core.today(store.events, store.settings, day());
   const steps = core.reviewLists(store.events, day(), id => map.get(id)?.subject === s.id).due.slice(0, 5).map(x => reviewStep(map.get(x.item)));
   const mode = id => s.modes.find(m => m.id === id);
   const left = Math.max(0, store.settings.wordGoal - t.cards);
@@ -83,7 +83,7 @@ function home() {
   const s = subj(); if (!s) return frame(h('p.empty', null, '학습 자료를 찾지 못했어요. 인터넷과 공부방 PC를 확인하고 다시 열어 주세요.'));
   const t = core.today(store.events, store.settings, day()), names = STAR_NAMES(s), n = core.streak(store.events, day());
   const due = core.reviewLists(store.events, day(), id => allItems().has(id)).due.length;
-  const units = s.units, cur = units.find(u => u.id === state.unit[s.id]) || null, items = cur ? cur.items : units.flatMap(u => u.items);
+  const units = core.unitsOf(s, store.settings), cur = units.find(u => u.id === state.unit[s.id]) || null, items = cur ? cur.items : units.flatMap(u => u.items);
   const d = new Date(), total = store.events.filter(e => e.result === 'star').length, all = Object.values(t.goals).every(g => g.done);
   frame(
     h('section.card.hero', null,

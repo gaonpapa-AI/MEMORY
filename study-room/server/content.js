@@ -69,6 +69,7 @@ export function loadContent(dataDir) {
     subjects.push({
       id, name: meta.name || SOON[soon]?.[1] || id, order: meta.order ?? (soon < 0 ? 50 : soon + 1),
       speechLang: meta.speechLang || 'ko-KR', itemName: meta.itemName || '카드',
+      levels: Array.isArray(meta.levels) ? meta.levels.filter(l => str(l?.id) && str(l.name) && Array.isArray(l.grades) && units.some(u => l.grades.includes(u.grade))) : [], defaultLevel: meta.defaultLevel || null,
       modes: Array.isArray(meta.modes) && meta.modes.length ? meta.modes
         : [{ id: 'cards', name: '카드', desc: '보고 익혀요' }, { id: 'quiz', name: '문제 풀기', desc: '알맞은 답을 골라요' }, { id: 'build', name: '문장 만들기', desc: '순서대로 맞춰요' }],
       ready: units.length > 0, units,

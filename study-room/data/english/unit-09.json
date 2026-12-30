@@ -1,0 +1,39 @@
+{
+  "subject": "english",
+  "grade": 6,
+  "unit": {
+    "id": "en-u9",
+    "order": 9,
+    "title": "마음과 성격"
+  },
+  "items": [
+    {"id": "en-u9-w-excited", "type": "word", "question": "excited", "answer": "신난", "meaning": "즐거운 일을 앞두고 마음이 들뜰 때 써요.", "sound": "익사이티드", "example": {"text": "I am excited about the trip.", "meaning": "나는 여행 때문에 신나요."}, "tags": ["느낌"]},
+    {"id": "en-u9-w-worried", "type": "word", "question": "worried", "answer": "걱정하는", "meaning": "나쁜 일이 생길까 봐 마음이 놓이지 않을 때 써요.", "sound": "워리드", "example": {"text": "She is worried about the test.", "meaning": "그녀는 시험을 걱정해요."}, "tags": ["느낌"], "avoid": ["nervous"]},
+    {"id": "en-u9-w-nervous", "type": "word", "question": "nervous", "answer": "긴장한", "meaning": "중요한 일을 앞두고 마음이 떨릴 때 써요.", "sound": "너버스", "example": {"text": "I feel nervous before a speech.", "meaning": "나는 발표 전에 긴장돼요."}, "tags": ["느낌"], "avoid": ["worried"]},
+    {"id": "en-u9-w-surprised", "type": "word", "question": "surprised", "answer": "놀란", "meaning": "생각하지 못한 일이 생겼을 때 써요.", "sound": "서프라이즈드", "example": {"text": "He was surprised at the news.", "meaning": "그는 그 소식에 놀랐어요."}, "tags": ["느낌"]},
+    {"id": "en-u9-w-proud", "type": "word", "question": "proud", "answer": "자랑스러운", "meaning": "잘한 일 때문에 뿌듯할 때 써요.", "sound": "프라우드", "example": {"text": "I am proud of my sister.", "meaning": "나는 내 여동생이 자랑스러워요."}, "tags": ["느낌"]},
+    {"id": "en-u9-w-bored", "type": "word", "question": "bored", "answer": "지루한, 심심한", "meaning": "재미있는 일이 없을 때 써요.", "sound": "보어드", "example": {"text": "I was bored at home.", "meaning": "나는 집에서 심심했어요."}, "tags": ["느낌"]},
+    {"id": "en-u9-w-angry", "type": "word", "question": "angry", "answer": "화난", "meaning": "기분이 나빠 화가 났을 때 써요.", "sound": "앵그리", "example": {"text": "Why are you angry?", "meaning": "왜 화가 났어요?"}, "tags": ["느낌"]},
+    {"id": "en-u9-w-brave", "type": "word", "question": "brave", "answer": "용감한", "meaning": "무서워도 용기를 내는 사람에게 써요.", "sound": "브레이브", "example": {"text": "The brave girl helped the dog.", "meaning": "그 용감한 여자아이는 개를 도와주었어요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-honest", "type": "word", "question": "honest", "answer": "정직한", "meaning": "거짓말을 하지 않는 사람에게 써요. 맨 앞의 h는 소리가 나지 않아요.", "sound": "아니스트", "example": {"text": "An honest person tells the truth.", "meaning": "정직한 사람은 진실을 말해요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-polite", "type": "word", "question": "polite", "answer": "예의 바른", "meaning": "말과 행동이 바른 사람에게 써요.", "sound": "펄라이트", "example": {"text": "Be polite to everyone.", "meaning": "모든 사람에게 예의 바르게 행동하세요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-curious", "type": "word", "question": "curious", "answer": "호기심 많은", "meaning": "새로운 것을 알고 싶어 하는 마음이 클 때 써요.", "sound": "큐리어스", "example": {"text": "I am curious about space.", "meaning": "나는 우주에 대해 호기심이 많아요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-careful", "type": "word", "question": "careful", "answer": "조심하는", "meaning": "다치거나 틀리지 않게 마음을 쓸 때 써요.", "sound": "케어풀", "example": {"text": "Be careful with the hot soup.", "meaning": "뜨거운 수프를 조심하세요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-lazy", "type": "word", "question": "lazy", "answer": "게으른", "meaning": "움직이거나 일하기 싫어할 때 써요.", "sound": "레이지", "example": {"text": "The lazy cat sleeps all day.", "meaning": "그 게으른 고양이는 하루 종일 자요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-friendly", "type": "word", "question": "friendly", "answer": "다정한", "meaning": "다른 사람에게 친구처럼 따뜻하게 대할 때 써요.", "sound": "프렌들리", "example": {"text": "Our new teacher is friendly.", "meaning": "우리 새 선생님은 다정해요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-quiet", "type": "word", "question": "quiet", "answer": "조용한", "meaning": "소리가 거의 나지 않을 때 써요.", "sound": "콰이어트", "example": {"text": "Please be quiet in the library.", "meaning": "도서관에서는 조용히 해 주세요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-clever", "type": "word", "question": "clever", "answer": "영리한", "meaning": "머리가 좋고 빨리 알아차리는 사람에게 써요.", "sound": "클레버", "example": {"text": "The clever fox found the way.", "meaning": "그 영리한 여우는 길을 찾았어요."}, "tags": ["성격"]},
+    {"id": "en-u9-w-believe", "type": "word", "question": "believe", "answer": "믿다", "meaning": "어떤 것이 사실이라고 생각하는 거예요.", "sound": "빌리브", "example": {"text": "I believe your story.", "meaning": "나는 네 이야기를 믿어."}, "tags": ["생각"]},
+    {"id": "en-u9-w-agree", "type": "word", "question": "agree", "answer": "동의하다", "meaning": "다른 사람과 생각이 같다고 하는 거예요.", "sound": "어그리", "example": {"text": "I agree with you.", "meaning": "나는 네 말에 동의해."}, "tags": ["생각"]},
+    {"id": "en-u9-w-decide", "type": "word", "question": "decide", "answer": "결정하다", "meaning": "여러 가지 중에서 어떻게 할지 정하는 거예요.", "sound": "디사이드", "example": {"text": "We decided to go to the museum.", "meaning": "우리는 박물관에 가기로 결정했어요."}, "tags": ["생각"]},
+    {"id": "en-u9-w-encourage", "type": "word", "question": "encourage", "answer": "격려하다", "meaning": "힘을 낼 수 있게 용기를 주는 거예요.", "sound": "인커리지", "example": {"text": "My friends encourage me.", "meaning": "내 친구들은 나를 격려해 줘요."}, "tags": ["생각"]},
+    {"id": "en-u9-s-01", "type": "sentence", "question": "나는 시험이 걱정돼요.", "answer": "I am worried about the test.", "meaning": "걱정되는 일을 말할 때 worried about을 써요.", "example": {"text": "I am worried about the test.", "meaning": "나는 시험이 걱정돼요."}, "blank": {"answer": "worried", "wrong": ["excited", "happy", "angry"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-02", "type": "sentence", "question": "왜 그렇게 행복해요?", "answer": "Why are you so happy?", "meaning": "까닭을 물을 때 Why를 써요.", "example": {"text": "Why are you so happy?", "meaning": "왜 그렇게 행복해요?"}, "blank": {"answer": "Why", "wrong": ["Who", "Where", "When"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-03", "type": "sentence", "question": "너 오늘 피곤해 보여.", "answer": "You look tired today.", "meaning": "look 뒤에 느낌을 나타내는 말을 쓰면 '~해 보이다'예요.", "example": {"text": "You look tired today.", "meaning": "너 오늘 피곤해 보여."}, "blank": {"answer": "tired", "wrong": ["angry", "happy", "sad"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-04", "type": "sentence", "question": "나는 네가 자랑스러워.", "answer": "I am proud of you.", "meaning": "proud of는 '~을 자랑스러워하는'이라는 뜻이에요.", "example": {"text": "I am proud of you.", "meaning": "나는 네가 자랑스러워."}, "blank": {"answer": "proud", "wrong": ["tired", "afraid", "sick"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-05", "type": "sentence", "question": "그것에 대해 어떻게 생각해요?", "answer": "What do you think about it?", "meaning": "상대방의 생각을 물을 때 써요.", "example": {"text": "What do you think about it?", "meaning": "그것에 대해 어떻게 생각해요?"}, "blank": {"answer": "think", "wrong": ["eat", "drink", "play"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-06", "type": "sentence", "question": "나는 그의 말에 동의하지 않아요.", "answer": "I don't agree with him.", "meaning": "생각이 다를 때 예의 바르게 말할 수 있어요.", "example": {"text": "I don't agree with him.", "meaning": "나는 그의 말에 동의하지 않아요."}, "blank": {"answer": "agree", "wrong": ["play", "live", "sing"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-07", "type": "sentence", "question": "길을 건널 때 조심하세요.", "answer": "Be careful when you cross the street.", "meaning": "when은 여기에서 '~할 때'라는 뜻이에요.", "example": {"text": "Be careful when you cross the street.", "meaning": "길을 건널 때 조심하세요."}, "blank": {"answer": "careful", "wrong": ["quiet", "honest", "happy"]}, "tags": ["회화", "마음과 성격"]},
+    {"id": "en-u9-s-08", "type": "sentence", "question": "그녀는 사자보다 더 용감해요.", "answer": "She is braver than a lion.", "meaning": "brave에 -r을 붙이면 '더 용감한'이 돼요.", "example": {"text": "She is braver than a lion.", "meaning": "그녀는 사자보다 더 용감해요."}, "blank": {"answer": "braver", "wrong": ["taller", "faster", "bigger"]}, "tags": ["회화", "마음과 성격"]}
+  ]
+}

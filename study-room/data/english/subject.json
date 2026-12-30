@@ -4,6 +4,11 @@
   "order": 1,
   "speechLang": "en-US",
   "itemName": "단어",
+  "levels": [
+    { "id": "basic", "name": "기본", "desc": "3~4학년", "grades": [3, 4] },
+    { "id": "hard", "name": "도전", "desc": "5~6학년", "grades": [5, 6] }
+  ],
+  "defaultLevel": "hard",
   "modes": [
     {
       "id": "cards",

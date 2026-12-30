@@ -15,7 +15,8 @@ export function cleanEvent(e) {
 export function cleanSettings(x) {
   if (!x || !Number.isFinite(x.updatedAt)) return null;
   const int = (v, a, b, d) => Number.isFinite(v) ? Math.min(b, Math.max(a, Math.round(v))) : d;
-  return { goalMinutes: int(x.goalMinutes, 5, 60, 10), wordGoal: int(x.wordGoal, 5, 30, 10), mic: x.mic === true, updatedAt: x.updatedAt,
+  return { goalMinutes: int(x.goalMinutes, 5, 60, 10), wordGoal: int(x.wordGoal, 5, 30, 10), mic: x.mic === true,
+    levels: Object.fromEntries(Object.entries(x.levels && typeof x.levels === 'object' ? x.levels : {}).filter(([k, v]) => /^[\w-]{1,40}$/.test(k) && k !== '__proto__' && s(v, 40)).slice(0, 30)), updatedAt: x.updatedAt,
     pin: x.pin && s(x.pin.salt, 64) && s(x.pin.hash, 64) ? { salt: x.pin.salt, hash: x.pin.hash } : null };
 }
 
