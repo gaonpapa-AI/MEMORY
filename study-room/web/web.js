@@ -51,7 +51,7 @@ async function sync(b) {
 
 const real = self.fetch.bind(self), json = v => new Response(JSON.stringify(v), { headers: { 'content-type': 'application/json' } });
 self.fetch = async (url, o) => {
-  if (url === '/api/content') return real('content.json');
+  if (url === '/api/content') return real('content.json', { cache: 'no-cache' });
   if (url === '/api/sync') return json(await Promise.race([sync(JSON.parse(o.body)), later(7500)]));
   if (typeof url === 'string' && url.startsWith('/api/')) throw new Error('PC 버전에서만 되는 기능'); // 앱이 기본 설명을 쓴다
   return real(url, o);

@@ -22,7 +22,9 @@ function frame(...content) {
       h('div.brand', null, h('img', { src: '/icons/icon-192.png', alt: '', width: '40', height: '40' }), h('b', null, '나만의 공부방')),
       h('nav.subjects', { 'aria-label': '과목' }, state.subjects.map(x => h('button.subject', { type: 'button', disabled: !x.ready, 'data-subject': x.id, 'aria-pressed': String(x.id === s?.id), onclick: () => { state.subject = x.id; local.set('subject', x.id); go('home'); } }, h('span', null, x.name), !x.ready && h('small', null, icon('lock'), '준비 중')))),
       h('nav.menu', { 'aria-label': '메뉴' }, nav('home', 'home', '오늘의 학습'), nav('review', 'box', '복습함', due), nav('stars', 'star', '내 별'))),
-    h('main', null, h('header.top', null, h('h1', null, { home: '오늘의 학습', review: '오답 노트와 복습함', stars: '내 별과 뱃지' }[state.view]), btn('line parent', 'lock', '부모 모드', () => { state.inSession = true; openParent(app, state.subjects, () => { state.inSession = false; go('home'); }); })), h('div.content', { class: state.view }, content))));
+    h('main', null, h('header.top', null, h('h1', null, { home: '오늘의 학습', review: '오답 노트와 복습함', stars: '내 별과 뱃지' }[state.view]),
+      state.view === 'home' && s?.levels?.length > 1 && h('label.pick', null, h('span', null, '학년'), levelPicker(s, core.levelOf(s, store.settings).id, id => { saveSettings({ levels: { ...store.settings.levels, [s.id]: id } }); state.unit[s.id] = null; home(); document.querySelector('.level')?.focus(); })),
+      btn('line parent', 'lock', '부모 모드', () => { state.inSession = true; openParent(app, state.subjects, () => { state.inSession = false; go('home'); }); })), h('div.content', { class: state.view }, content))));
 }
 function go(view) { state.view = view; ({ home, review, stars })[view](); scrollTo(0, 0); }
 
@@ -97,8 +99,7 @@ function home() {
       h('button.card.stat', { type: 'button', onclick: () => go('stars') }, icon('star', 'gold'), h('span', null, '모은 별'), h('b', null, `${total}개`)),
       h('button.card.stat.reviewbtn', { type: 'button', onclick: () => go('review') }, icon('box', 'navy'), h('span', null, '오답 복습'), h('b', null, due ? `${due}개` : '없음'))),
     h('section.practice', null,
-      h('div.unitrow', null, s.levels?.length > 1 && levelPicker(s, core.levelOf(s, store.settings).id, id => { saveSettings({ levels: { ...store.settings.levels, [s.id]: id } }); state.unit[s.id] = null; home(); document.querySelector('.level')?.focus(); }),
-        h('div.units', { role: 'group', 'aria-label': '단원 고르기' }, [null, ...units].map(u => h('button.chip', { type: 'button', 'aria-pressed': String((u?.id || null) === (cur?.id || null)), onclick: () => { state.unit[s.id] = u?.id || null; const x = document.querySelector('.units').scrollLeft; home(); document.querySelector('.units').scrollLeft = x; } }, u ? u.title : '모든 단원', u?.grade && h('small', null, core.gradeName(u.grade)))))),
+      h('div.units', { role: 'group', 'aria-label': '단원 고르기' }, [null, ...units].map(u => h('button.chip', { type: 'button', 'aria-pressed': String((u?.id || null) === (cur?.id || null)), onclick: () => { state.unit[s.id] = u?.id || null; const x = document.querySelector('.units').scrollLeft; home(); document.querySelector('.units').scrollLeft = x; } }, u ? u.title : '모든 단원', u?.grade && h('small', null, core.gradeName(u.grade))))),
       h('div.modes', null, s.modes.filter(m => items.some(FITS[m.id] || (() => false))).map(m => h('button.card.mode', { type: 'button', 'data-mode': m.id, onclick: () => start(m.name, modeSteps(s, m, items)) }, icon(m.id, 'navy'), h('b', null, m.name), h('span', null, m.desc))))));
 }
 
